@@ -1,0 +1,100 @@
+{
+  "name": "Nicolò Calamai",
+  "domain": "https://nicolocalamai.com",
+  "roomAlt": "La stanza di Nicolò: poster, magliette, uno sgabello e altri progetti",
+  "seo": {
+    "homeTitle": "Nicolò Calamai — Product e Graphic Designer | Portfolio",
+    "homeDescription": "Portfolio di Nicolò Calamai, product e graphic designer di Bisuschio (Varese), laureato in Design alla LABA di Brescia. Prototipi in scala reale, arredo, mobilità, fanzine, t-shirt e poster automotive.",
+    "headline": "Nicolò Calamai — Product e Graphic Designer",
+    "tagline": "Product e graphic designer · Bisuschio (Varese)",
+    "aboutTitle": "About — Nicolò Calamai, designer a Varese",
+    "aboutDescription": "Nicolò Calamai, designer di Bisuschio (Varese). {bio} Laurea in Design alla LABA di Brescia.",
+    "person": {
+      "id": "nicolo",
+      "givenName": "Nicolò",
+      "familyName": "Calamai",
+      "jobTitle": "Product Designer e Graphic Designer",
+      "address": {
+        "addressLocality": "Bisuschio",
+        "addressRegion": "VA",
+        "addressCountry": "IT"
+      },
+      "homeLocation": "Bisuschio, Varese, Lombardia, Italia",
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "LABA – Libera Accademia di Belle Arti di Brescia"
+        },
+        {
+          "@type": "HighSchool",
+          "name": "Liceo Artistico A. Frattini, Varese"
+        }
+      ],
+      "credential": "Laurea triennale in Design",
+      "knowsAbout": ["Product design", "Graphic design", "Industrial design", "Prototipazione", "Modellazione 3D", "Stampa 3D"]
+    }
+  },
+  "projects": ["pensilina", "sgabello", "more", "fanzine", "bolidi-tees", "automotive-artworks"],
+  "about": {
+    "photo": "foto.webp",
+    "email": "calamai.design@gmail.com",
+    "contacts": [
+      {
+        "type": "email",
+        "label": "Email",
+        "value": "calamai.design@gmail.com"
+      },
+      {
+        "type": "phone",
+        "label": "Telefono",
+        "value": "+39 371 133 8555"
+      },
+      {
+        "type": "instagram",
+        "label": "Instagram",
+        "value": "@clm.design"
+      }
+    ],
+    "bio": [
+      "Sono un Designer guidato da una **grande curiosità** e una **profonda dedizione** per la cura del **dettaglio**. Prendo a cuore ogni progetto, affrontando le sfide con **problem solving** e **flessibilità** che mi permettono di esplorare sempre mondi e tecniche nuove.",
+      "Ciò che mi **contraddistingue** è **l’approccio manuale** e la **passione per la prototipazione**.",
+      "Credo che **in un’epoca** prevalentemente **digitale**, **la capacità di dare forma fisica alle idee** dal modello di studio al prodotto finito sia il vero **valore aggiunto del design**."
+    ],
+    "education": ["**Diploma scuola secondaria di secondo grado** presso Liceo **Artistico A. Frattini** con indirizzo design, Varese 2017-2022", "**Laurea triennale in Design**, conseguita a pieni voti, presso **LABA** - Brescia 2022-2026"],
+    "software": ["Alias AutoStudio", "Autodesk Fusion", "Autocad", "SketchUp", "Sketchbook", "Keyshot", "Photoshop", "Illustrator", "Indesign", "Lightroom Classic", "Figma"],
+    "softSkills": [
+      {
+        "text": "Pensiero critico e problem solving",
+        "icon": "skill-1.webp"
+      },
+      {
+        "text": "Creatività",
+        "icon": "skill-2.webp"
+      },
+      {
+        "text": "Curiosità",
+        "icon": "skill-3.webp"
+      },
+      {
+        "text": "Prototipazione e capacità manuali",
+        "icon": "skill-4.webp"
+      },
+      {
+        "text": "Dedizione e cura del dettaglio",
+        "icon": "skill-5.webp"
+      },
+      {
+        "text": "Empatia",
+        "icon": "skill-6.webp"
+      },
+      {
+        "text": "Lavoro in team",
+        "icon": "skill-7.webp"
+      },
+      {
+        "text": "Flessibilità e adattabilità",
+        "icon": "skill-8.webp"
+      }
+    ]
+  }
+}

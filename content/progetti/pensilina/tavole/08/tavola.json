@@ -1,0 +1,31 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [
+    [36.0, 68.5, 374.7, 42.64, 500, "", "MODELLO scala 1:20", 0],
+    [1586.5, 138.0, 171.4, 23.99, 400, "", "Il progetto è stato", 0],
+    [1766.5, 138.0, 117.5, 23.99, 600, "", "selezionato", 0],
+    [1586.5, 166.8, 133.6, 23.99, 600, "", "e pubblicato", 0],
+    [1732.2, 166.8, 151.8, 23.99, 400, "", "con un articolo", 0],
+    [1586.5, 195.6, 82.4, 23.99, 400, "", "dedicato", 0],
+    [1714.0, 195.6, 24.6, 23.99, 400, "", "sul", 0],
+    [1783.7, 195.6, 100.3, 23.99, 400, "", "quotidiano", 0],
+    [1586.5, 224.4, 138.6, 23.99, 600, "", "\"Bresciaoggi\"", 0],
+    [1731.2, 224.4, 152.8, 23.99, 400, "", "nell'edizione del", 0],
+    [1724.8, 253.2, 159.2, 23.99, 600, "", "1° Marzo 2026", 0]
+  ],
+  "phone": [
+    {
+      "html": "<h3><strong>MODELLO scala 1:20</strong></h3>"
+    },
+    {
+      "rect": [25, 110, 1275, 1055]
+    },
+    {
+      "html": "<p>Il progetto è stato <strong>selezionato e pubblicato</strong> con un articolo dedicato sul quotidiano <strong>&quot;Bresciaoggi&quot;</strong> nell&#x27;edizione del</p><p><strong>1° Marzo 2026</strong></p>"
+    },
+    {
+      "rect": [1280, 270, 1900, 1055]
+    }
+  ]
+}

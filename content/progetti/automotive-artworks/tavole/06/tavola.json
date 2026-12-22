@@ -1,0 +1,16 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [[36.0, 68.5, 138.5, 42.64, 500, "#ffffff", "Mockup", 0]],
+  "phone": [
+    {
+      "html": "<h3><strong>Mockup</strong></h3>"
+    },
+    {
+      "rect": [35, 120, 955, 1044]
+    },
+    {
+      "rect": [965, 120, 1885, 1044]
+    }
+  ]
+}

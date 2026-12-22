@@ -1,0 +1,48 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [
+    [36.0, 581.4, 139.9, 31.99, 500, "#ffffff", "Ispirazioni:", 0],
+    [36.0, 138.0, 527.6, 23.99, 400, "#ffffff", "Questa grafica trae ispirazione dal mondo iconico delle", 0],
+    [570.4, 138.0, 73.6, 23.99, 600, "#ffffff", "Tamiya", 0],
+    [36.0, 166.8, 106.4, 23.99, 600, "#ffffff", "Mini 4WD", 0],
+    [142.4, 166.8, 445.8, 23.99, 400, "#ffffff", ", reinterpretato in chiave italiana attraverso un’", 0],
+    [588.2, 166.8, 55.8, 23.99, 600, "#ffffff", "icona", 0],
+    [36.0, 195.6, 203.9, 23.99, 600, "#ffffff", "del mondo dei rally", 0],
+    [239.9, 195.6, 30.1, 23.99, 400, "#ffffff", ", la", 0],
+    [277.0, 195.6, 188.8, 23.99, 600, "#ffffff", "Delta HF Integrale", 0],
+    [465.8, 195.6, 178.3, 23.99, 400, "#ffffff", ". L’auto è arricchita", 0],
+    [36.0, 224.4, 66.8, 23.99, 400, "#ffffff", "da una", 0],
+    [109.3, 224.4, 177.1, 23.99, 600, "#ffffff", "reinterpretazione", 0],
+    [292.9, 224.4, 191.4, 23.99, 400, "#ffffff", "personalizzata della", 0],
+    [490.8, 224.4, 153.2, 23.99, 600, "#ffffff", "grafica Martini", 0],
+    [36.0, 253.2, 128.6, 23.99, 400, "#ffffff", "firmata Bolidi.", 0],
+    [36.0, 281.9, 319.1, 23.99, 400, "#ffffff", "Il design riproduce lo stile delle", 0],
+    [366.9, 281.9, 105.0, 23.99, 600, "#ffffff", "confezioni", 0],
+    [483.6, 281.9, 45.7, 23.99, 400, "#ffffff", "delle", 0],
+    [541.1, 281.9, 102.9, 23.99, 600, "#ffffff", "Mini 4wd", 0],
+    [36.0, 310.7, 608.0, 23.99, 400, "#ffffff", "con protagonista l’illustrazione della vettura accompagnata da", 0],
+    [36.0, 339.5, 125.5, 23.99, 400, "#ffffff", "dettagli come", 0],
+    [165.9, 339.5, 453.3, 23.99, 600, "#ffffff", "descrizioni di montaggio e loghi customizzati", 0],
+    [619.2, 339.5, 24.8, 23.99, 400, "#ffffff", ". A", 0],
+    [36.0, 368.3, 216.9, 23.99, 400, "#ffffff", "completare la scena dei", 0],
+    [256.7, 368.3, 217.5, 23.99, 600, "#ffffff", "tratti veloci e dinamici", 0],
+    [474.2, 368.3, 169.8, 23.99, 400, "#ffffff", ", per dare un senso", 0],
+    [36.0, 397.1, 608.1, 23.99, 400, "#ffffff", "di movimento, posizionati sotto l’auto con colori che riprendono", 0],
+    [36.0, 425.9, 159.1, 23.99, 400, "#ffffff", "quelli della livrea", 0]
+  ],
+  "phone": [
+    {
+      "html": "<p>Questa grafica trae ispirazione dal mondo iconico delle <strong>Tamiya Mini 4WD</strong>, reinterpretato in chiave italiana attraverso un’<strong>icona del mondo dei rally</strong>, la <strong>Delta HF Integrale</strong>. L’auto è arricchita da una <strong>reinterpretazione</strong> personalizzata della <strong>grafica Martini</strong> firmata Bolidi. Il design riproduce lo stile delle <strong>confezioni</strong> delle <strong>Mini 4wd</strong> con protagonista l’illustrazione della vettura accompagnata da dettagli come <strong>descrizioni di montaggio e loghi customizzati</strong>. A completare la scena dei <strong>tratti veloci e dinamici</strong>, per dare un senso di movimento, posizionati sotto l’auto con colori che riprendono quelli della livrea</p><h4><strong>Ispirazioni:</strong></h4>"
+    },
+    {
+      "rect": [30, 625, 655, 1050]
+    },
+    {
+      "rect": [660, 180, 1435, 900]
+    },
+    {
+      "rect": [1440, 25, 1895, 1055]
+    }
+  ]
+}

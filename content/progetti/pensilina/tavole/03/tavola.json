@@ -1,0 +1,23 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [
+    [48.0, 594.2, 190.6, 31.99, 400, "#ffffff", "fonti rinnovabili", 0],
+    [620.8, 431.1, 97.3, 31.99, 400, "#ffffff", "struttura", 0],
+    [358.9, 794.3, 91.7, 31.99, 400, "#ffffff", "acciaio", 0],
+    [801.8, 794.5, 61.3, 31.99, 400, "#ffffff", "vetro", 0],
+    [586.5, 1032.0, 229.5, 31.99, 400, "#ffffff", "design geometrico", 0],
+    [1397.5, 667.1, 156.6, 31.99, 400, "#ffffff", "pannellatura", 0],
+    [1118.9, 1032.0, 149.9, 31.99, 400, "#ffffff", "accessibilità", 0],
+    [36.0, 68.5, 263.3, 42.64, 500, "", "MOODBOARD", 0]
+  ],
+  "phone": [
+    {
+      "html": "<h3><strong>MOODBOARD</strong></h3>"
+    },
+    {
+      "rect": [0, 100, 1920, 1080],
+      "text": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ]
+}

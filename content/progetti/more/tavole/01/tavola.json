@@ -1,0 +1,11 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [[68.5, 335.2, 299.2, 42.64, 500, "#ffffff", "Moodboard CMF", -90]],
+  "phone": [
+    {
+      "rect": [0, 0, 1920, 1080],
+      "text": [0]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [
+    [36.0, 610.2, 139.9, 31.99, 500, "#ffffff", "Ispirazioni:", 0],
+    [36.0, 189.2, 216.7, 23.99, 400, "#ffffff", "E se la più leggendaria", 0],
+    [258.8, 189.2, 124.3, 23.99, 600, "#ffffff", "4x4 italiana", 0],
+    [389.2, 189.2, 254.8, 23.99, 400, "#ffffff", "fosse accompagnata da un", 0],
+    [36.0, 218.0, 213.6, 23.99, 600, "#ffffff", "manuale di istruzioni", 0],
+    [255.2, 218.0, 186.3, 23.99, 400, "#ffffff", "di montaggio in stile", 0],
+    [447.1, 218.0, 72.4, 23.99, 500, "#ffffff", "nordico", 0],
+    [519.5, 218.0, 10.5, 23.99, 400, "#ffffff", "?", 0],
+    [36.0, 246.7, 608.0, 23.99, 400, "#ffffff", "È questa l’idea alla base della T-shirt “Fiat Panda 4x4 Assembly", 0],
+    [36.0, 275.5, 420.9, 23.99, 400, "#ffffff", "Instruction”, nata da una collaborazione con", 0],
+    [463.9, 275.5, 180.1, 23.99, 600, "#ffffff", "BOLIDI Collectors", 0],
+    [36.0, 304.3, 46.2, 23.99, 600, "#ffffff", "Cars", 0],
+    [82.2, 304.3, 5.5, 23.99, 400, "#ffffff", ".", 0],
+    [36.0, 333.1, 608.0, 23.99, 400, "#ffffff", "Disegnata per ricordare una pagina strappata direttamente da un", 0],
+    [36.0, 361.9, 196.6, 23.99, 400, "#ffffff", "manuale di istruzioni", 0],
+    [241.0, 361.9, 50.0, 23.99, 600, "#ffffff", "IKEA", 0],
+    [291.0, 361.9, 353.0, 23.99, 400, "#ffffff", ", questa maglietta reinterpreta la Fiat", 0],
+    [36.0, 390.7, 199.1, 23.99, 400, "#ffffff", "Panda 4x4 come un’", 0],
+    [235.1, 390.7, 215.5, 23.99, 600, "#ffffff", "icona da assemblare", 0],
+    [450.6, 390.7, 193.4, 23.99, 400, "#ffffff", ", completa di elenco", 0],
+    [36.0, 419.5, 151.3, 23.99, 400, "#ffffff", "dei componenti,", 0],
+    [195.0, 419.5, 133.5, 23.99, 600, "#ffffff", "vista esplosa", 0],
+    [336.3, 419.5, 11.5, 23.99, 400, "#ffffff", "e", 0],
+    [355.6, 419.5, 175.7, 23.99, 600, "#ffffff", "riferimenti tecnici", 0],
+    [531.3, 419.5, 112.7, 23.99, 400, "#ffffff", ". Un riuscito", 0],
+    [36.0, 448.3, 608.0, 23.99, 600, "#ffffff", "connubio tra funzionalità scandinava e anima meccanica", 0],
+    [36.0, 477.1, 77.4, 23.99, 600, "#ffffff", "italiana", 0],
+    [113.4, 477.1, 5.5, 23.99, 400, "#ffffff", ".", 0],
+    [36.0, 505.8, 415.4, 23.99, 400, "#ffffff", "Inoltre all’interno della grafica è presente un", 0],
+    [458.0, 505.8, 110.1, 23.99, 600, "#ffffff", "easter egg", 0],
+    [568.1, 505.8, 75.9, 23.99, 400, "#ffffff", ", riuscite", 0],
+    [36.0, 534.6, 100.4, 23.99, 400, "#ffffff", "a trovarlo?", 0]
+  ],
+  "phone": [
+    {
+      "html": "<p>E se la più leggendaria <strong>4x4 italiana</strong> fosse accompagnata da un <strong>manuale di istruzioni</strong> di montaggio in stile <strong>nordico</strong>? È questa l’idea alla base della T-shirt “Fiat Panda 4x4 Assembly Instruction”, nata da una collaborazione con <strong>BOLIDI Collectors Cars</strong>. Disegnata per ricordare una pagina strappata direttamente da un manuale di istruzioni <strong>IKEA</strong>, questa maglietta reinterpreta la Fiat Panda 4x4 come un’<strong>icona da assemblare</strong>, completa di elenco dei componenti, <strong>vista esplosa</strong> e <strong>riferimenti tecnici</strong>. Un riuscito <strong>connubio tra funzionalità scandinava e anima meccanica italiana</strong>. Inoltre all’interno della grafica è presente un <strong>easter egg</strong>, riuscite a trovarlo?</p><h4><strong>Ispirazioni:</strong></h4>"
+    },
+    {
+      "rect": [30, 650, 655, 1055]
+    },
+    {
+      "rect": [660, 25, 1445, 1055]
+    },
+    {
+      "rect": [1445, 25, 1895, 1055]
+    }
+  ]
+}

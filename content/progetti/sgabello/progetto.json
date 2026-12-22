@@ -1,0 +1,18 @@
+{
+  "category": "product",
+  "title": ["Sgabello"],
+  "hero": "hero.webp",
+  "cover": "copertina.webp",
+  "description": [
+    "Progettazione di uno sgabello per dare **seconda vita a pezzi di auto dismessi**. In particolare si è scelto di utilizzare una **molla proveniente da un Land Rover Defender** come elemento strutturale principale. A completare, per renderlo utilizzabile, sono stati utilizzati quattro dischi in legno multistrato ricavati da una vecchia mensola: due più grandi (Ø 350 mm) e due più piccoli (Ø 220 mm, Ø 175 mm), inseriti con la funzione di rinforzo.",
+    "Il progetto gioca volutamente con la **forma circolare**, che accomuna tutti gli elementi. La molla è ancorata nella parte superiore tramite 3 collari in alluminio per tubi, mentre alla base tramite la piastra metallica originale già saldata alla molla, completa di fori per l’ancoraggio."
+  ],
+  "info": ["Lavoro singolo", ["Corso", "Ecodesign"], ["Durata progetto", "1 mese"], ["Periodo", "3° anno accademico 2024-2025"], ["Docente del corso", "Pietro Giorgio Zendrini"]],
+  "software": ["Sketchbook", "Autocad", "Indesign"],
+  "pages": ["01", "02"],
+  "zone": {
+    "label": "Sgabello",
+    "desktop": [[720, 1045], [840, 1028], [955, 1042], [945, 1060], [885, 1075], [890, 1280], [950, 1300], [945, 1330], [840, 1345], [730, 1325], [730, 1300], [800, 1280], [800, 1075], [730, 1060]],
+    "phone": [[95, 800], [310, 800], [310, 830], [245, 840], [245, 1130], [312, 1150], [312, 1220], [95, 1220], [95, 1150], [140, 1130], [140, 840], [95, 830]]
+  }
+}

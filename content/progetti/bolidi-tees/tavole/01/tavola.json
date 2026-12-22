@@ -1,0 +1,58 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [
+    [36.0, 581.4, 139.9, 31.99, 500, "#ffffff", "Ispirazioni:", 0],
+    [36.0, 138.0, 274.3, 23.99, 400, "#ffffff", "Questa grafica nasce dagli", 0],
+    [323.0, 138.0, 63.5, 23.99, 600, "#ffffff", "sketch", 0],
+    [399.3, 138.0, 244.7, 23.99, 400, "#ffffff", "originariamente realizzati", 0],
+    [36.0, 166.8, 62.4, 23.99, 400, "#ffffff", "per la", 0],
+    [111.9, 166.8, 153.5, 23.99, 600, "#ffffff", "configurazione", 0],
+    [278.8, 166.8, 153.0, 23.99, 400, "#ffffff", "e la successiva", 0],
+    [445.3, 166.8, 138.4, 23.99, 600, "#ffffff", "realizzazione", 0],
+    [597.3, 166.8, 46.8, 23.99, 400, "#ffffff", "della", 0],
+    [36.0, 195.6, 467.3, 23.99, 600, "#ffffff", "Panda Materia 04 di Bambi Reimagined", 0],
+    [503.3, 195.6, 140.7, 23.99, 400, "#ffffff", ", un progetto", 0],
+    [36.0, 224.4, 608.0, 23.99, 400, "#ffffff", "ispirato a una Porsche 911 della celebre collezione di", 0],
+    [36.0, 253.2, 179.4, 23.99, 600, "#ffffff", "Magnus Walker", 0],
+    [215.4, 253.2, 428.6, 23.99, 400, "#ffffff", ". Gli sketch sono stati successivamente", 0],
+    [36.0, 281.9, 87.9, 23.99, 400, "#ffffff", "riutilizzati", 0],
+    [150.4, 281.9, 31.3, 23.99, 400, "#ffffff", "per", 0],
+    [208.0, 281.9, 17.6, 23.99, 400, "#ffffff", "la", 0],
+    [252.1, 281.9, 126.3, 23.99, 400, "#ffffff", "realizzazione", 0],
+    [404.8, 281.9, 46.8, 23.99, 400, "#ffffff", "della", 0],
+    [477.9, 281.9, 72.1, 23.99, 600, "#ffffff", "grafica", 0],
+    [576.4, 281.9, 31.3, 23.99, 400, "#ffffff", "per", 0],
+    [634.0, 281.9, 10.0, 23.99, 400, "#ffffff", "il", 0],
+    [36.0, 310.7, 362.2, 23.99, 400, "#ffffff", "merchandising in collaborazione con", 0],
+    [410.1, 310.7, 228.5, 23.99, 600, "#ffffff", "Bolidi Collectors Cars", 0],
+    [638.5, 310.7, 5.5, 23.99, 400, "#ffffff", ".", 0],
+    [36.0, 368.3, 325.8, 23.99, 400, "#ffffff", "La composizione mette in mostra le", 0],
+    [367.9, 368.3, 167.5, 23.99, 600, "#ffffff", "3 viste principali", 0],
+    [541.5, 368.3, 102.5, 23.99, 400, "#ffffff", "del veicolo", 0],
+    [36.0, 397.1, 608.1, 23.99, 400, "#ffffff", "(frontale, posteriore e laterale), valorizzate da uno sfondo in cui il", 0],
+    [36.0, 425.9, 608.1, 23.99, 400, "#ffffff", "logo Br si unisce alle scritte Bambi Reimagined e Panda Materia", 0],
+    [36.0, 454.7, 32.1, 23.99, 400, "#ffffff", "04,", 0],
+    [74.0, 454.7, 117.7, 23.99, 600, "#ffffff", "incorniciate", 0],
+    [197.6, 454.7, 111.0, 23.99, 400, "#ffffff", "dal marchio", 0],
+    [314.4, 454.7, 113.2, 23.99, 600, "#ffffff", "Clm.design", 0],
+    [433.5, 454.7, 210.5, 23.99, 400, "#ffffff", "nella parte superiore e", 0],
+    [36.0, 483.5, 78.6, 23.99, 400, "#ffffff", "dal logo", 0],
+    [120.2, 483.5, 20.6, 23.99, 500, "#ffffff", "Br", 0],
+    [146.3, 483.5, 167.1, 23.99, 400, "#ffffff", "in quella inferiore.", 0]
+  ],
+  "phone": [
+    {
+      "html": "<p>Questa grafica nasce dagli <strong>sketch</strong> originariamente realizzati per la <strong>configurazione</strong> e la successiva <strong>realizzazione</strong> della <strong>Panda Materia 04 di Bambi Reimagined</strong>, un progetto ispirato a una Porsche 911 della celebre collezione di <strong>Magnus Walker</strong>. Gli sketch sono stati successivamente riutilizzati per la realizzazione della <strong>grafica</strong> per il merchandising in collaborazione con <strong>Bolidi Collectors Cars</strong>.</p><p>La composizione mette in mostra le <strong>3 viste principali</strong> del veicolo (frontale, posteriore e laterale), valorizzate da uno sfondo in cui il logo Br si unisce alle scritte Bambi Reimagined e Panda Materia 04, <strong>incorniciate</strong> dal marchio <strong>Clm.design</strong> nella parte superiore e dal logo <strong>Br</strong> in quella inferiore.</p><h4><strong>Ispirazioni:</strong></h4>"
+    },
+    {
+      "rect": [30, 625, 655, 1055]
+    },
+    {
+      "rect": [690, 50, 1420, 1025]
+    },
+    {
+      "rect": [1440, 25, 1895, 1055]
+    }
+  ]
+}

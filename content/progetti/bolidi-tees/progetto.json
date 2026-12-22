@@ -1,0 +1,41 @@
+{
+  "category": "graphic",
+  "title": ["Bolidi", "Graphic Tees"],
+  "cover": "copertina.webp",
+  "description": ["Una **capsule collection** di t-shirt sviluppata in collaborazione con **Bolidi Collectors Cars** e arricchita, in uno dei design, dalla collaborazione ispirazionale di **Bambi Reimagined**. Il progetto dà vita a **3 grafiche** differenti fra di loro che interpretano il **tema automotive** con una chiave di lettura differente e originale."],
+  "info": ["Lavoro in singolo", ["Durata progetto", "Circa 7 giorni l’uno"], ["Periodo", "2025 - 2026"], "Utilizzo di macchina fotografica ed editing foto"],
+  "software": ["Sketchbook", "Illustrator", "Photoshop", "Lightroom Classic"],
+  "pages": [],
+  "items": [
+    {
+      "id": "panda-materia",
+      "title": "Panda Materia 04 Br",
+      "heading": [["Panda Materia 04 Br", "#2a8fc6"]],
+      "pages": ["01", "02"],
+      "zone": {
+        "desktop": [[455, 695], [410, 740], [420, 760], [425, 1100], [540, 1090], [535, 920], [570, 900], [505, 735]],
+        "phone": [[560, 262], [610, 238], [700, 240], [745, 262], [770, 420], [748, 428], [742, 632], [560, 632]]
+      }
+    },
+    {
+      "id": "delta-tamiya",
+      "title": "Lancia Delta Tamiya - Bolidi edition",
+      "heading": [["Lancia Delta Tamiya", "#1d3f8f"], [" - Bolidi edition", "#d62230"]],
+      "pages": ["03", "04"],
+      "zone": {
+        "desktop": [[205, 695], [170, 750], [110, 790], [80, 935], [130, 955], [135, 1185], [305, 1155], [295, 780], [275, 745]],
+        "phone": [[245, 238], [330, 238], [380, 262], [380, 632], [200, 632], [205, 430], [183, 420], [195, 285]]
+      }
+    },
+    {
+      "id": "panda-4x4",
+      "title": "Fiat Panda 4x4 Assembly Instruction",
+      "heading": [["Fiat Panda 4x4 Assembly Instruction", "#111111"]],
+      "pages": ["05", "06"],
+      "zone": {
+        "desktop": [[340, 695], [300, 740], [295, 780], [305, 1152], [425, 1130], [420, 760], [380, 740]],
+        "phone": [[380, 262], [430, 238], [520, 238], [560, 262], [560, 632], [380, 632]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Tutto ciò che sta in /assets/ ha l'impronta del contenuto nel nome (vedi builder/assets.py): non cambia mai.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# gli indirizzi *.pages.dev di Cloudflare non devono finire su Google (solo nicolocalamai.com)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

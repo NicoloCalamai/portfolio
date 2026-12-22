@@ -1,0 +1,20 @@
+{
+  "category": "graphic",
+  "title": ["Fanzine DSA"],
+  "hero": "hero.webp",
+  "cover": "copertina.webp",
+  "description": [
+    "Capire i DSA non significa leggerne la definizione, ma **provarli sulla propria pelle**. Questa fanzine nasce per **ribaltare i punti di vista** e **far immergere chiunque** nella realtà di chi ci convive ogni giorno.",
+    "Attraverso **4 capitoli** il progetto **racconta queste difficoltà** con **ironia** e le trasforma **graficamente in pratica** grazie anche a dei **minigiochi dedicati**.",
+    "- **Dislessia:** parole che spariscono\n- **Disortografia:** lettere scambiate\n- **Disgrafia:** righe che si sgretolano e sfuggono al controllo\n- **Discalculia:** gioca con i numeri",
+    "Un viaggio ironico e immersivo per scoprire che, a volte, per capire davvero basta semplicemente **cambiare prospettiva.**"
+  ],
+  "info": ["Lavoro di coppia", ["Durata progetto", "Circa 1 mese"], ["Periodo", "2024 - 2025"], ["Docente del corso", "Massimo Devicienti"]],
+  "software": ["Sketchbook", "Illustrator", "Indesign"],
+  "pages": ["01", "02", "03", "04"],
+  "zone": {
+    "label": "Parole incrociate",
+    "desktop": [[2972, 1354], [3046, 1368], [3002, 1440], [2924, 1414]],
+    "phone": [[427, 1150], [533, 1162], [518, 1226], [398, 1214]]
+  }
+}

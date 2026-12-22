@@ -1,0 +1,20 @@
+{
+  "category": "product",
+  "title": ["Progetto", "Pensilina"],
+  "hero": "hero.webp",
+  "cover": "copertina.webp",
+  "description": [
+    "In occasione della progettazione della nuova **rete tranviaria di Brescia** (linee T2 e T3), sono state sviluppate delle proposte per la realizzazione delle nuove pensiline tenendo conto di diversi aspetti chiave:",
+    "- Una struttura **modulare**\n- **Accessibilità** e inclusione\n- **Coerenza visiva** con la mobilità locale esistente",
+    "Il progetto si sviluppa in due versioni principali:",
+    "- Versione a **massima grandezza**;\n- Versione in formato **palina**."
+  ],
+  "info": ["Lavoro in coppia", ["Corso", "Product Design"], ["Durata progetto", "3 mesi"], ["Periodo", "3° anno accademico 2024-2025"], ["Docente del corso", "Paolo Gasparini"]],
+  "software": ["Sketchbook", "Autocad", "Alias AutoStudio", "Keyshot", "Photoshop", "Illustrator", "Indesign"],
+  "pages": ["01", "02", "03", "04", "05", "06", "07", "08"],
+  "zone": {
+    "label": "Modello in scala 1:20",
+    "desktop": [[2875, 1085], [3025, 1085], [3025, 1190], [2875, 1190]],
+    "phone": [[122, 700], [285, 725], [285, 805], [122, 805]]
+  }
+}

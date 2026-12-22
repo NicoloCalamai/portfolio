@@ -1,0 +1,31 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [[36.0, 68.5, 212.0, 42.64, 400, "#ffffff", "Capitolo 03:", 0], [258.0, 68.5, 201.6, 42.64, 500, "#ffffff", "DISGRAFIA", 0], [36.0, 598.1, 211.0, 42.64, 400, "#ffffff", "Capitolo 04:", 0], [256.9, 598.1, 240.4, 42.64, 500, "#ffffff", "DISCALCULIA", 0]],
+  "phone": [
+    {
+      "html": "<h3>Capitolo 03: <strong>DISGRAFIA</strong></h3>"
+    },
+    {
+      "rect": [36, 120, 588, 515]
+    },
+    {
+      "rect": [684, 118, 1237, 516]
+    },
+    {
+      "rect": [1332, 120, 1884, 515]
+    },
+    {
+      "html": "<h3>Capitolo 04: <strong>DISCALCULIA</strong></h3>"
+    },
+    {
+      "rect": [36, 649, 588, 1045]
+    },
+    {
+      "rect": [684, 649, 1236, 1045]
+    },
+    {
+      "rect": [1332, 649, 1884, 1045]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "category": "graphic",
+  "title": ["Automotive", "Artworks"],
+  "cover": "copertina.webp",
+  "description": [
+    "Questa sezione raccoglie **poster** dedicati al **mondo dei motori**, sviluppati attraverso **due differenti tecniche**. I **primi tre**, definiti **“Vectorial Artworks”**, sono realizzati interamente in **digitale** con la tecnica di grafica vettoriale. **L’ultimo progetto**, denominato **“3D Artwork”**, sperimenta invece una tecnica **ibrida** che unisce la **base vettoriale** a componenti stampati in **3D**, successivamente verniciati e assemblati."
+  ],
+  "info": ["Lavoro in singolo", ["Durata progetto", "Circa 5-7 giorni l’uno"], ["Periodo", "2024 - 2026"], "Utilizzo stampa 3D", "Utilizzo di macchina fotografica ed editing foto"],
+  "software": ["Sketchbook", "Illustrator", "Fusion", "Lightroom Classic"],
+  "pages": [],
+  "items": [
+    {
+      "id": "porsche-911",
+      "kicker": "Vectorial Artwork",
+      "title": "Porsche 911 Singer",
+      "heading": [["Porsche 911 Singer", "#373737"]],
+      "pages": ["01", "02"],
+      "zone": {
+        "desktop": [[2196, 320], [2448, 320], [2448, 668], [2196, 668]],
+        "phone": [[748, 733], [870, 712], [858, 790], [800, 1168], [693, 1112]]
+      }
+    },
+    {
+      "id": "viper-befuel",
+      "kicker": "Vectorial Artwork",
+      "title": "Dodge Viper “Enigma” - BEFUEL",
+      "heading": [["Dodge Viper ", "#461f4c"], ["“Enigma”", "#026e4c"], [" - BEFUEL", "#ffffff"]],
+      "pages": ["03", "04"],
+      "zone": {
+        "desktop": [[918, 310], [1172, 310], [1172, 658], [918, 658]],
+        "phone": [[325, 1388], [598, 1226], [846, 1302], [640, 1512]]
+      }
+    },
+    {
+      "id": "fiat-131-abarth",
+      "kicker": "Vectorial Artwork",
+      "title": "Fiat 131 Abarth",
+      "heading": [["Fiat ", "#2c5ca8"], ["131", "#fdc017"], [" Abarth", "#2c5ca8"]],
+      "pages": ["05", "06"],
+      "zone": {
+        "desktop": [[1514, 334], [1860, 334], [1860, 592], [1514, 592]],
+        "phone": [[345, 738], [613, 672], [655, 862], [386, 930]]
+      }
+    },
+    {
+      "id": "tuttobene",
+      "kicker": "3D Artwork",
+      "title": "Tuttobene Hillclimb 2026",
+      "heading": [["Tuttobene Hillclimb 2026 - ", "#2559a4"], ["Clm.design", "#ffffff"]],
+      "pages": ["07", "08"],
+      "zone": {
+        "desktop": [[3170, 874], [3346, 900], [3264, 1290], [3100, 1210]],
+        "phone": [[852, 785], [915, 788], [912, 1312], [790, 1182]]
+      }
+    }
+  ]
+}

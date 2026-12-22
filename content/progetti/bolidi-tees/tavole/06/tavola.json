@@ -1,0 +1,20 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [],
+  "phone": [
+    {
+      "rect": [25, 25, 1054, 1055]
+    },
+    {
+      "rect": [1054, 25, 1895, 1055]
+    }
+  ],
+  "links": [
+    {
+      "rect": [438, 448, 568, 578],
+      "href": "https://www.instagram.com/reel/DRHQDr0DFQ5/",
+      "label": "Guarda il video su Instagram"
+    }
+  ]
+}

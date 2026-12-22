@@ -1,0 +1,16 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [[36.0, 68.5, 233.4, 42.64, 500, "", "AMBIENTATE", 0]],
+  "phone": [
+    {
+      "html": "<h3><strong>AMBIENTATE</strong></h3>"
+    },
+    {
+      "rect": [25, 110, 955, 1055]
+    },
+    {
+      "rect": [966, 110, 1900, 1055]
+    }
+  ]
+}

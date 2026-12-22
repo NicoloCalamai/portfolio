@@ -1,2 +1,10 @@
 __pycache__/
 .wrangler/
+.venv/
+# cache delle immagini del generatore (si ricrea da sola)
+.cache/
+# cartelle temporanee del build
+site.tmp/
+site.old/
+# il vecchio PDF unico: i contenuti ora sono in content/ (resta nella storia di git)
+/Portfolio def.pdf

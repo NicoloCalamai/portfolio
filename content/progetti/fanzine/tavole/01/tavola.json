@@ -1,0 +1,54 @@
+{
+  "background": "tavola.pdf",
+  "size": [1920, 1080],
+  "text": [
+    [1859.6, 119.7, 323.3, 31.99, 500, "#ffffff", "PAGINA INTRODUTTIVA", 90],
+    [1859.6, 601.7, 304.1, 31.99, 500, "#ffffff", "PAGINA CONCLUSIVA", 90],
+    [36.0, 68.5, 213.0, 42.64, 500, "#ffffff", "COPERTINA", 0],
+    [36.0, 784.9, 456.4, 23.99, 400, "#ffffff", "La copertina fa riferimento al classico mondo delle", 0],
+    [496.3, 784.9, 142.2, 23.99, 500, "#ffffff", "parole crociate", 0],
+    [638.5, 784.9, 5.5, 23.99, 400, "#ffffff", ",", 0],
+    [36.0, 813.7, 266.2, 23.99, 400, "#ffffff", "anticipando la presenza dei", 0],
+    [309.8, 813.7, 104.7, 23.99, 600, "#ffffff", "minigiochi", 0],
+    [422.1, 813.7, 221.9, 23.99, 400, "#ffffff", "all’interno del progetto.", 0],
+    [36.0, 842.5, 268.8, 23.99, 400, "#ffffff", "Il titolo si trasforma così in", 0],
+    [316.6, 842.5, 11.1, 23.99, 500, "#ffffff", "“", 0],
+    [327.7, 842.5, 167.0, 23.99, 500, "#00adef", "parole incrociate", 0],
+    [494.8, 842.5, 11.1, 23.99, 500, "#ffffff", "”", 0],
+    [505.9, 842.5, 45.8, 23.99, 400, "#ffffff", ", un’", 0],
+    [551.7, 842.5, 92.3, 23.99, 600, "#ffffff", "allusione", 0],
+    [36.0, 871.3, 279.9, 23.99, 600, "#ffffff", "diretta al disorientamento", 0],
+    [328.9, 871.3, 315.1, 23.99, 400, "#ffffff", "e alle difficoltà legate ai DSA.", 0],
+    [36.0, 928.8, 367.1, 23.99, 400, "#ffffff", "Dal punto di vista grafico, la tipica g", 0],
+    [403.1, 928.8, 165.4, 23.99, 500, "#ffffff", "riglia enigmistica", 0],
+    [578.5, 928.8, 65.5, 23.99, 400, "#ffffff", "è stata", 0],
+    [36.0, 957.6, 323.3, 23.99, 600, "#ffffff", "rielaborata in chiave moderna", 0],
+    [368.8, 957.6, 143.0, 23.99, 400, "#ffffff", "e con un netto", 0],
+    [521.2, 957.6, 122.8, 23.99, 600, "#ffffff", "contrasto in", 0],
+    [36.0, 986.4, 139.1, 23.99, 600, "#ffffff", "bianco e nero", 0],
+    [175.1, 986.4, 372.1, 23.99, 400, "#ffffff", ". A completare la composizione spicca l’", 0],
+    [547.2, 986.4, 96.8, 23.99, 600, "#ffffff", "acronimo", 0],
+    [36.0, 1015.2, 44.8, 23.99, 600, "#ffffff", "DSA", 0],
+    [80.8, 1015.2, 179.3, 23.99, 400, "#ffffff", ", realizzato con un", 0],
+    [268.2, 1015.2, 123.6, 23.99, 600, "#ffffff", "tratto libero", 0],
+    [399.8, 1015.2, 141.4, 23.99, 400, "#ffffff", "e manuale che", 0],
+    [549.4, 1015.2, 94.6, 23.99, 600, "#ffffff", "rompe la", 0],
+    [36.0, 1044.0, 73.2, 23.99, 600, "#ffffff", "rigidità", 0],
+    [114.8, 1044.0, 307.0, 23.99, 400, "#ffffff", "geometrica del layout sottostante", 0]
+  ],
+  "phone": [
+    {
+      "html": "<h3><strong>COPERTINA</strong></h3>"
+    },
+    {
+      "rect": [25, 110, 920, 750]
+    },
+    {
+      "html": "<p>La copertina fa riferimento al classico mondo delle <strong>parole crociate</strong>, anticipando la presenza dei <strong>minigiochi</strong> all’interno del progetto. Il titolo si trasforma così in <strong>“parole incrociate”</strong>, un’<strong>allusione diretta al disorientamento</strong> e alle difficoltà legate ai DSA.</p><p>Dal punto di vista grafico, la tipica g<strong>riglia enigmistica</strong> è stata <strong>rielaborata in chiave moderna</strong> e con un netto <strong>contrasto in bianco e nero</strong>. A completare la composizione spicca l’<strong>acronimo DSA</strong>, realizzato con un <strong>tratto libero</strong> e manuale che <strong>rompe la rigidità</strong> geometrica del layout sottostante</p>"
+    },
+    {
+      "rect": [950, 110, 1900, 1055],
+      "text": [0, 1]
+    }
+  ]
+}
