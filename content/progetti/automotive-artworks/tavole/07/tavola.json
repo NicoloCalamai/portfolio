@@ -79,13 +79,15 @@
   ],
   "phone": [
     {
-      "html": "<p>Il <strong>Tuttobene Hillclimb</strong> è un <strong>evento automobilistico non competitivo</strong> che si tiene annualmente, nel mese di <strong>settembre</strong>, tra le curve del <strong>Monte Mottarone, in Piemonte</strong>.</p>"
+      "html": "<p>Il <strong>Tuttobene Hillclimb</strong> è un <strong>evento automobilistico non competitivo</strong> che si tiene annualmente, nel mese di <strong>settembre</strong>, tra le curve del <strong>Monte Mottarone, in Piemonte</strong>.</p>",
+      "rect": [25, 165, 660, 275]
     },
     {
       "rect": [30, 280, 655, 545]
     },
     {
-      "html": "<p>Il progetto è stato sviluppato in <strong>3 fasi distinte</strong>:</p><ul><li><strong>Ideazione e vettorializzazione</strong> grafica</li><li><strong>Conversione in tre dimensioni</strong> dei singoli elementi tramite software e stampati con <strong>stampante 3D</strong></li><li><strong>Verniciatura e assemblaggio</strong></li></ul><p>Il soggetto è una <strong>Lancia Delta HF Integrale</strong>, icona dei rally e legata ai <strong>passi di montagna</strong>, immortalata mentre sale lungo una <strong>strada tra alberi balle di fieno</strong> e striscioni dell’evento.</p><p>Per quanto riguarda loghi ed <strong>elementi grafici</strong> troviamo quello <strong>Clm. design</strong>, posizionato come firma del progetto sul tetto della vettura. Nella parte superiore il <strong>logotipo di Tuttobene</strong>, affiancato dai <strong>partner organizzativi</strong> (Race Service e Borromeodesilva) e, al centro, il <strong>logo del Parco del Mottarone</strong>. Infine sono presenti i <strong>simboli identitari dell’evento</strong> in basso a destra e <strong>coordinate geografiche</strong> della location in basso a sinistra.</p>"
+      "html": "<p>Il progetto è stato sviluppato in <strong>3 fasi distinte</strong>:</p><ul><li><strong>Ideazione e vettorializzazione</strong> grafica</li><li><strong>Conversione in tre dimensioni</strong> dei singoli elementi tramite software e stampati con <strong>stampante 3D</strong></li><li><strong>Verniciatura e assemblaggio</strong></li></ul><p>Il soggetto è una <strong>Lancia Delta HF Integrale</strong>, icona dei rally e legata ai <strong>passi di montagna</strong>, immortalata mentre sale lungo una <strong>strada tra alberi balle di fieno</strong> e striscioni dell’evento.</p><p>Per quanto riguarda loghi ed <strong>elementi grafici</strong> troviamo quello <strong>Clm. design</strong>, posizionato come firma del progetto sul tetto della vettura. Nella parte superiore il <strong>logotipo di Tuttobene</strong>, affiancato dai <strong>partner organizzativi</strong> (Race Service e Borromeodesilva) e, al centro, il <strong>logo del Parco del Mottarone</strong>. Infine sono presenti i <strong>simboli identitari dell’evento</strong> in basso a destra e <strong>coordinate geografiche</strong> della location in basso a sinistra.</p>",
+      "rect": [25, 550, 660, 1060]
     },
     {
       "rect": [690, 40, 1895, 1060],

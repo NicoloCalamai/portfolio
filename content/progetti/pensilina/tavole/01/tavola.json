@@ -39,14 +39,16 @@
   ],
   "phone": [
     {
-      "html": "<h3><strong>CONTESTO</strong></h3>"
+      "html": "<h3><strong>CONTESTO</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [25, 100, 975, 1065],
       "text": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     },
     {
-      "html": "<h3><strong>CRITICITÀ ESISTENTI E SOLUZIONI</strong></h3><h4><strong>Criticità comuni pensiline:</strong></h4><ul><li>assenza di sedute</li><li>materiali scadenti</li><li>spazi ristretti</li><li>segnaletica poco chiara</li><li>mancanza di tecnologia e servizi</li></ul><h4><strong>Obbiettivo:</strong></h4><ul><li>creare spazio di attesa moderno e funzionale</li></ul>"
+      "html": "<h3><strong>CRITICITÀ ESISTENTI E SOLUZIONI</strong></h3><h4><strong>Criticità comuni pensiline:</strong></h4><ul><li>assenza di sedute</li><li>materiali scadenti</li><li>spazi ristretti</li><li>segnaletica poco chiara</li><li>mancanza di tecnologia e servizi</li></ul><h4><strong>Obbiettivo:</strong></h4><ul><li>creare spazio di attesa moderno e funzionale</li></ul>",
+      "rect": [975, 15, 1920, 370]
     },
     {
       "rect": [990, 375, 1900, 1065],

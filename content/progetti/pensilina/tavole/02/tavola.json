@@ -15,7 +15,8 @@
   ],
   "phone": [
     {
-      "html": "<h3><strong>VOLUMETRIE</strong></h3><h4><strong>Dimensioni di massima</strong></h4>"
+      "html": "<h3><strong>VOLUMETRIE</strong></h3><h4><strong>Dimensioni di massima</strong></h4>",
+      "rect": [0, 15, 640, 200]
     },
     {
       "rect": [80, 210, 600, 1060]

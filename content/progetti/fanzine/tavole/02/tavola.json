@@ -4,7 +4,8 @@
   "text": [[36.0, 68.5, 207.8, 42.64, 400, "#ffffff", "Capitolo 01:", 0], [253.7, 68.5, 181.0, 42.64, 500, "#ffffff", "DISLESSIA", 0], [36.0, 598.1, 212.0, 42.64, 400, "#ffffff", "Capitolo 02:", 0], [258.0, 598.1, 309.1, 42.64, 500, "#ffffff", "DISORTOGRAFIA", 0]],
   "phone": [
     {
-      "html": "<h3>Capitolo 01: <strong>DISLESSIA</strong></h3>"
+      "html": "<h3>Capitolo 01: <strong>DISLESSIA</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [36, 120, 588, 515]
@@ -16,7 +17,8 @@
       "rect": [1332, 120, 1884, 515]
     },
     {
-      "html": "<h3>Capitolo 02: <strong>DISORTOGRAFIA</strong></h3>"
+      "html": "<h3>Capitolo 02: <strong>DISORTOGRAFIA</strong></h3>",
+      "rect": [0, 545, 960, 625]
     },
     {
       "rect": [36, 649, 588, 1045]

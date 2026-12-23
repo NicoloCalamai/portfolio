@@ -16,13 +16,15 @@
   ],
   "phone": [
     {
-      "html": "<h3><strong>MODELLO scala 1:20</strong></h3>"
+      "html": "<h3><strong>MODELLO scala 1:20</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [25, 110, 1275, 1055]
     },
     {
-      "html": "<p>Il progetto è stato <strong>selezionato e pubblicato</strong> con un articolo dedicato sul quotidiano <strong>&quot;Bresciaoggi&quot;</strong> nell&#x27;edizione del</p><p><strong>1° Marzo 2026</strong></p>"
+      "html": "<p>Il progetto è stato <strong>selezionato e pubblicato</strong> con un articolo dedicato sul quotidiano <strong>&quot;Bresciaoggi&quot;</strong> nell&#x27;edizione del</p><p><strong>1° Marzo 2026</strong></p>",
+      "rect": [1580, 105, 1900, 265]
     },
     {
       "rect": [1280, 270, 1900, 1055]

@@ -229,8 +229,13 @@ class Pages:
             path = project_path(p)
             cat = CATEGORY[p["category"]]
             desc = clip(f"{name}, progetto di {cat.lower()} di {self.name}. " + " ".join(plain(b) for b in p["description"]))
-            first = p.get("pages") or p["items"][0]["pages"]
-            img = og(p["hero"], p["id"], "contain") if p.get("hero") else og(first[-1]["src"]["1920"], p["id"], "cover")
+            first = p.get("pages") or (p.get("items") or [{}])[0].get("pages") or []
+            if p.get("hero"):
+                img = og(p["hero"], p["id"], "contain")
+            elif first:
+                img = og(first[-1]["src"]["1920"], p["id"], "cover")
+            else:
+                img = og(p["thumb"], p["id"], "contain")
             images = ([self.url(p["hero"])] if p.get("hero") else []) + [self.url(pg["src"]["1920"]) for pg in p.get("pages", [])]
             work = {"@type": "CreativeWork", "@id": f"{self.base}{path}#work", "name": name, "description": desc, "url": f"{self.base}{path}",
                     "image": img, "genre": cat, "inLanguage": "it-IT", "creator": {"@id": me["@id"]}, "isPartOf": {"@id": f"{self.base}/#website"}}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio — Portfolio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/studio/static/studio.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="side-brand">Studio<small>portfolio</small></div>
+    <nav class="side-nav">
+      <a href="#/progetti" data-nav="progetti">Progetti</a>
+      <a href="#/stanza" data-nav="stanza">Stanza</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/impostazioni" data-nav="impostazioni">Impostazioni</a>
+    </nav>
+    <div class="side-status" id="status"></div>
+    <div class="side-actions">
+      <button type="button" class="btn" id="preview-btn">Anteprima</button>
+      <button type="button" class="btn btn-primary" id="publish-btn">Pubblica</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+  <div class="toast" id="toast" hidden></div>
+  <dialog class="dialog" id="dialog"></dialog>
+  <script src="/studio/static/studio.js"></script>
+</body>
+</html>

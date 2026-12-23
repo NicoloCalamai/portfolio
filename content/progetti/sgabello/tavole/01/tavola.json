@@ -83,14 +83,16 @@
   ],
   "phone": [
     {
-      "html": "<h3><strong>COMPONENTI, MONTAGGIO E REALIZZAZIONE</strong></h3>"
+      "html": "<h3><strong>COMPONENTI, MONTAGGIO E REALIZZAZIONE</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [25, 100, 900, 480],
       "text": [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
     },
     {
-      "html": "<h4><strong>DETTAGLI E TAVOLA TECNICA</strong></h4>"
+      "html": "<h4><strong>DETTAGLI E TAVOLA TECNICA</strong></h4>",
+      "rect": [25, 540, 700, 600]
     },
     {
       "rect": [25, 600, 1240, 1060]

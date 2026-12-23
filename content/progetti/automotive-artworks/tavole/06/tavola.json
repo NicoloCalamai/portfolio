@@ -4,7 +4,8 @@
   "text": [[36.0, 68.5, 138.5, 42.64, 500, "#ffffff", "Mockup", 0]],
   "phone": [
     {
-      "html": "<h3><strong>Mockup</strong></h3>"
+      "html": "<h3><strong>Mockup</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [35, 120, 955, 1044]

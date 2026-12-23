@@ -21,8 +21,8 @@ from .jsonio import write_json
 
 # Le scritte in questi font diventano testo vero sopra l'immagine; le altre (es. le quote in Arial dei disegni
 # tecnici) restano parte dell'immagine.
-LIVE_FONTS = ("FuturaPT",)
-WEIGHTS = {"Book": 400, "Medium": 500, "Demi": 600, "Bold": 700}
+LIVE_FONTS = ("FuturaPT", "Jost")  # Jost: il font del sito, usato nelle tavole create dallo studio
+WEIGHTS = {"Book": 400, "Regular": 400, "Medium": 500, "Demi": 600, "SemiBold": 600, "Bold": 700}
 
 
 def remove_titles(page: pymupdf.Page) -> None:
@@ -40,7 +40,8 @@ def text_html(page: pymupdf.Page, rect) -> str:
     """Testo dei blocchi dentro `rect` come HTML: titoli di sezione (corpo >= 40) in <h3>, sottotitoli (>= 30) in <h4>,
     righe "- " in elenchi, Demi/Medium in grassetto. Uno stacco verticale tra le righe inizia un nuovo paragrafo."""
     out = []
-    blocks = [b for b in page.get_text("dict")["blocks"] if b["type"] == 0 and pymupdf.Rect(b["bbox"]) in pymupdf.Rect(rect)]
+    area = pymupdf.Rect(rect) + (-3, -3, 3, 3)  # tolleranza: i blocchi possono sporgere di qualche decimo di punto
+    blocks = [b for b in page.get_text("dict")["blocks"] if b["type"] == 0 and pymupdf.Rect(b["bbox"]) in area]
     for block in sorted(blocks, key=lambda b: (round(b["bbox"][1]), b["bbox"][0])):
         items = []  # [tipo, html]: "p" paragrafo, "li" voce di elenco, "h3"/"h4" titoli
         prev_bottom = None
@@ -54,7 +55,7 @@ def text_html(page: pymupdf.Page, rect) -> str:
             html = ""
             for s in line["spans"]:
                 t = html_escape(s["text"])
-                html += f"<strong>{t}</strong>" if ("Demi" in s["font"] or "Medium" in s["font"]) and t.strip() else t
+                html += f"<strong>{t}</strong>" if any(w in s["font"] for w in ("Demi", "Medium", "Bold")) and t.strip() else t
             html = re.sub(r"\s+", " ", html.replace("</strong><strong>", "")).strip()
             plain = re.sub(r"<[^>]+>", "", html)
             kind = "h3" if size >= 40 else "h4" if size >= 30 else "li" if plain.startswith("-") else "p"
@@ -110,51 +111,141 @@ def live_spans(page: pymupdf.Page) -> list[dict]:
 
 # ---------- versione per telefono rilevata automaticamente ----------
 def auto_layout(page: pymupdf.Page) -> list[tuple]:
-    """Propone la colonna per telefono di una pagina: blocchi di testo e ritagli delle immagini nell'ordine di lettura.
+    """Propone la colonna per telefono di una pagina: blocchi di testo e ritagli, nell'ordine di lettura.
 
-    Le immagini vicine vengono unite (una griglia di foto resta un ritaglio solo, leggibile anche su telefono),
-    i testi in font "vivi" diventano blocchi di testo. L'ordine è per colonne: da sinistra a destra, poi dall'alto.
+    - Testo: solo i paragrafi veri (almeno qualche parola) e i titoli, nei font "vivi" (diventano testo del sito);
+      etichette brevi, numeri, celle di tabella e didascalie restano dentro i ritagli, come testo vero sovrapposto.
+    - Ritagli: immagini, disegni vettoriali (tabelle, schemi) ed etichette vicine vengono uniti in gruppi visivi,
+      così una griglia di foto o un disegno tecnico restano interi e leggibili.
+    - Ordine: per fasce orizzontali (un elemento largo quasi quanto la pagina fa da fascia a sé), dentro ogni fascia
+      per colonne da sinistra a destra, dentro ogni colonna dall'alto in basso.
     Va sempre ricontrollata nello studio, ma per le impaginazioni comuni è già quella giusta.
     """
     W, H = page.rect.width, page.rect.height
-    images = [pymupdf.Rect(i["bbox"]) & page.rect for i in page.get_image_info() if i["bbox"]]
-    images += [pymupdf.Rect(d["rect"]) & page.rect for d in page.get_drawings()
-               if d["rect"].width * d["rect"].height > W * H * 0.01 and d["rect"].width < W * 0.98]
-    images = [r for r in images if r.width > 20 and r.height > 20]
-    images = merge_rects(images, gap=W * 0.012)
-    # immagine che copre quasi tutta la pagina: la tavola è un'unica illustrazione
-    if any(r.width * r.height > W * H * 0.8 for r in images):
-        images = [page.rect]
-
-    texts = []
+    area = W * H
+    photos: list[pymupdf.Rect] = []  # immagini raster: restano separate se non si toccano
+    marks: list[pymupdf.Rect] = []  # disegni vettoriali ed etichette brevi: si uniscono se vicini
+    prose: list[pymupdf.Rect] = []
+    for i in page.get_image_info():
+        r = pymupdf.Rect(i["bbox"]) & page.rect
+        if r.width > 8 and r.height > 8:
+            photos.append(r)
+    for d in page.get_drawings():
+        r = pymupdf.Rect(d["rect"]) & page.rect
+        if r.is_empty or r.get_area() > area * 0.9 or d.get("fill") and r.get_area() > area * 0.35:
+            continue  # sfondo della pagina o pannelli colorati grandi
+        if min(r.width, r.height) < 3 and (r.width > W * 0.2 or r.height > H * 0.25):
+            continue  # linee di separazione lunghe: unirebbero gruppi diversi
+        marks.append(r + (-1, -1, 1, 1))
     for b in page.get_text("dict")["blocks"]:
         if b["type"] != 0:
             continue
-        r = pymupdf.Rect(b["bbox"])
-        fonts = {s["font"] for line in b["lines"] for s in line["spans"] if s["text"].strip()}
-        if not fonts or not all(f.startswith(LIVE_FONTS) for f in fonts):
+        spans = [s for line in b["lines"] for s in line["spans"] if s["text"].strip()]
+        if not spans:
             continue
-        if any(img.contains(r) for img in images):
-            continue  # didascalie dentro le immagini: restano sopra il ritaglio come testo vero
-        texts.append(r)
-    texts = merge_rects(texts, gap=40)
+        live = all(s["font"].startswith(LIVE_FONTS) for s in spans)
+        words = len(" ".join(s["text"] for s in spans).split())
+        size = max(s["size"] for s in spans)
+        horizontal = all(abs(line["dir"][1]) < 0.01 for line in b["lines"])
+        heading = size >= 40 or size >= 30 and b["bbox"][3] < 170  # titoli: molto grandi o in cima alla pagina
+        if live and horizontal and (words >= 7 and len(b["lines"]) >= 2 or heading):
+            prose.append(pymupdf.Rect(b["bbox"]))
+        else:
+            # etichette: scritta per scritta (i blocchi di testo dei PDF a volte attraversano mezza pagina)
+            marks += [pymupdf.Rect(s["bbox"]) for s in spans]
 
-    blocks = [("i", r) for r in images] + [("t", r) for r in texts]
-    # ordine di lettura: colonne (per sovrapposizione orizzontale), poi dall'alto in basso
-    blocks.sort(key=lambda b: (b[1].x0 // (W / 3), b[1].y0))
+    if any(r.get_area() > area * 0.85 for r in photos):
+        return [("i", 0, 0, round(W), round(H))]  # un'unica illustrazione a tutta pagina
+    items = [("p", r) for r in photos] + [("m", r) for r in marks] + [("t", r) for r in prose]
+    leaves = merge_small(xy_cut(items, area), area)
     pad = 4
-    return [(k, *[round(v) for v in (r.x0 - pad, r.y0 - pad, r.x1 + pad, r.y1 + pad)]) for k, r in blocks]
+    out = []
+    for kind, r in leaves:
+        out.append((kind, *[round(v) for v in (max(0, r.x0 - pad), max(0, r.y0 - pad), min(W, r.x1 + pad), min(H, r.y1 + pad))]))
+    return out
 
 
-def merge_rects(rects: list[pymupdf.Rect], gap: float) -> list[pymupdf.Rect]:
+GAP = 14  # spazio bianco minimo (punti) per separare due blocchi
+PHOTO_GAP = 5  # tra foto affiancate basta un filo di spazio
+
+
+def bbox(items) -> pymupdf.Rect:
+    r = pymupdf.Rect(items[0][1])
+    for _, x in items[1:]:
+        r |= x
+    return r
+
+
+def best_cut(items, axis: int, min_gap: float):
+    """Lo spazio vuoto più ampio lungo un asse (0 = colonne, 1 = fasce): (ampiezza, coordinata) oppure None."""
+    spans = sorted((r.x0, r.x1) if axis == 0 else (r.y0, r.y1) for _, r in items)
+    best, end = None, spans[0][1]
+    for a, b in spans[1:]:
+        if a - end >= min_gap and (best is None or a - end > best[0]):
+            best = (a - end, (a + end) / 2)
+        end = max(end, b)
+    return best
+
+
+def xy_cut(items: list[tuple], page_area: float) -> list[tuple]:
+    """Taglio XY ricorsivo: divide lungo lo spazio bianco più ampio (fasce o colonne) finché i pezzi sono omogenei.
+    Restituisce [("t" | "i", riquadro)] nell'ordine di lettura (dall'alto, poi da sinistra)."""
+    kinds = {k for k, _ in items}
+    box = bbox(items)
+    if kinds == {"t"}:
+        return [("t", box)]
+    # zona piccola senza paragrafi (griglia di icone, schema con didascalie): resta un ritaglio solo
+    if "t" not in kinds and box.get_area() < page_area * 0.06:
+        return [("i", box)]
+    min_gap = PHOTO_GAP if kinds == {"p"} else GAP
+    cuts = [(c, axis) for axis in (1, 0) if (c := best_cut(items, axis, min_gap))]
+    if kinds == {"p"}:
+        # foto: si separano solo se ogni pezzo resta abbastanza grande da valere un ritaglio
+        cuts = [(c, axis) for c, axis in cuts
+                if all(bbox(part).get_area() > page_area * 0.05 for part in split(items, axis, c[1]) if part)]
+    if not cuts:
+        return [("i" if kinds != {"t"} else "t", box)]
+    (gap, at), axis = max(cuts, key=lambda c: (c[0][0], c[1]))  # a parità, prima le fasce
+    out = []
+    for part in split(items, axis, at):
+        if part:
+            out += xy_cut(part, page_area)
+    return out
+
+
+def merge_small(leaves: list[tuple], page_area: float) -> list[tuple]:
+    """Ritagli piccoli consecutivi e vicini (etichette attorno a un disegno, icone) uniti tra loro o al ritaglio accanto:
+    su telefono ogni ritaglio occupa tutta la larghezza e tanti pezzetti diventerebbero enormi e slegati."""
+    out: list[tuple] = []
+    for kind, r in leaves:
+        if out and kind == "i" and out[-1][0] == "i":
+            prev = out[-1][1]
+            near = max(0, r.x0 - prev.x1, prev.x0 - r.x1) < 70 and max(0, r.y0 - prev.y1, prev.y0 - r.y1) < 70
+            small = min(r.get_area(), prev.get_area()) < page_area * 0.03
+            if near and small and (prev | r).get_area() < page_area * 0.5:
+                out[-1] = ("i", prev | r)
+                continue
+        out.append((kind, pymupdf.Rect(r)))
+    return out
+
+
+def split(items, axis: int, at: float):
+    first = [it for it in items if ((it[1].x0 + it[1].x1) / 2 if axis == 0 else (it[1].y0 + it[1].y1) / 2) < at]
+    second = [it for it in items if it not in first]
+    return first, second
+
+
+def merge_rects(rects: list[pymupdf.Rect], gap: float, horizontal_gap: float | None = None) -> list[pymupdf.Rect]:
+    """Unisce i riquadri che distano meno di `gap` (in orizzontale `horizontal_gap`, se dato)."""
     rects = [pymupdf.Rect(r) for r in rects]
+    hg = gap if horizontal_gap is None else horizontal_gap
     merged = True
     while merged:
         merged = False
         for i in range(len(rects)):
             for j in range(i + 1, len(rects)):
                 a, b = rects[i], rects[j]
-                grown = pymupdf.Rect(a.x0 - gap, a.y0 - gap, a.x1 + gap, a.y1 + gap)
+                grown = pymupdf.Rect(a.x0 - hg, a.y0 - gap, a.x1 + hg, a.y1 + gap)
                 if grown.intersects(b):
                     rects[i] = a | b
                     del rects[j]
@@ -188,7 +279,7 @@ def import_page(doc: pymupdf.Document, n: int, out_dir: Path, *, layout=None, st
     for i, (kind, *rect) in enumerate(layout):
         if kind == "t":
             if texts[i]:
-                phone.append({"html": texts[i]})
+                phone.append({"html": texts[i], "rect": [round(v) for v in rect]})
             continue
         clip = pymupdf.Rect(rect) & page.rect
         block = {"rect": [round(v) for v in clip]}

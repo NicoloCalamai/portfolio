@@ -38,13 +38,15 @@
   ],
   "phone": [
     {
-      "html": "<h3><strong>COPERTINA</strong></h3>"
+      "html": "<h3><strong>COPERTINA</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [25, 110, 920, 750]
     },
     {
-      "html": "<p>La copertina fa riferimento al classico mondo delle <strong>parole crociate</strong>, anticipando la presenza dei <strong>minigiochi</strong> all’interno del progetto. Il titolo si trasforma così in <strong>“parole incrociate”</strong>, un’<strong>allusione diretta al disorientamento</strong> e alle difficoltà legate ai DSA.</p><p>Dal punto di vista grafico, la tipica g<strong>riglia enigmistica</strong> è stata <strong>rielaborata in chiave moderna</strong> e con un netto <strong>contrasto in bianco e nero</strong>. A completare la composizione spicca l’<strong>acronimo DSA</strong>, realizzato con un <strong>tratto libero</strong> e manuale che <strong>rompe la rigidità</strong> geometrica del layout sottostante</p>"
+      "html": "<p>La copertina fa riferimento al classico mondo delle <strong>parole crociate</strong>, anticipando la presenza dei <strong>minigiochi</strong> all’interno del progetto. Il titolo si trasforma così in <strong>“parole incrociate”</strong>, un’<strong>allusione diretta al disorientamento</strong> e alle difficoltà legate ai DSA.</p><p>Dal punto di vista grafico, la tipica g<strong>riglia enigmistica</strong> è stata <strong>rielaborata in chiave moderna</strong> e con un netto <strong>contrasto in bianco e nero</strong>. A completare la composizione spicca l’<strong>acronimo DSA</strong>, realizzato con un <strong>tratto libero</strong> e manuale che <strong>rompe la rigidità</strong> geometrica del layout sottostante</p>",
+      "rect": [25, 750, 660, 1060]
     },
     {
       "rect": [950, 110, 1900, 1055],

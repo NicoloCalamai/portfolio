@@ -4,7 +4,8 @@
   "text": [[36.0, 68.5, 147.4, 42.64, 500, "", "RENDER", 0]],
   "phone": [
     {
-      "html": "<h3><strong>RENDER</strong></h3>"
+      "html": "<h3><strong>RENDER</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [25, 180, 1270, 905]

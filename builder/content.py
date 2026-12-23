@@ -155,10 +155,8 @@ def validate_project(p: dict, room_size: dict) -> list[str]:
         out += check_pages(iw, p, it.get("pages", []))
         out += check_zone(iw, it.get("zone"), room_size)
 
-    used = set(p.get("pages", [])) | {t for it in p.get("items", []) for t in it.get("pages", [])}
+    # le tavole che non sono in «pages» né in un elemento semplicemente non vengono pubblicate
     for tid, t in p["_pages"].items():
-        if tid not in used:
-            out.append(f"{where}: la tavola {tid} esiste ma non è usata (aggiungila a «pages» o eliminala)")
         out += check_page(f"{where} › tavola {tid}", t)
     return out
 

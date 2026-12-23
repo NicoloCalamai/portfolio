@@ -4,7 +4,8 @@
   "text": [[1324.4, 561.9, 168.9, 31.99, 400, "", "Totem biglietti", -90], [1324.2, 328.0, 85.9, 31.99, 400, "", "Sedute", -90], [1324.4, 795.9, 145.1, 31.99, 400, "", "Panello non", -90], [1362.8, 795.9, 89.7, 31.99, 400, "", "vedenti", -90], [1324.4, 1030.0, 92.0, 31.99, 400, "", "Libreria", -90], [36.0, 68.5, 561.1, 42.64, 500, "", "CONFIGURAZIONE COMPLETA", 0]],
   "phone": [
     {
-      "html": "<h3><strong>CONFIGURAZIONE COMPLETA</strong></h3>"
+      "html": "<h3><strong>CONFIGURAZIONE COMPLETA</strong></h3>",
+      "rect": [0, 15, 960, 100]
     },
     {
       "rect": [25, 110, 1275, 1055]

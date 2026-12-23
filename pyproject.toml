@@ -4,8 +4,13 @@ version = "1.0.0"
 description = "Portfolio di Nicolò Calamai: contenuti, generatore del sito statico e studio locale per gestirlo."
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.168.4",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
     "pillow>=11",
     "pymupdf>=1.25",
+    "python-multipart>=0.0.37",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [dependency-groups]
