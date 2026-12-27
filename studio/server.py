@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import re
+import time
 import shutil
 import threading
 import uuid
@@ -145,10 +146,12 @@ def state():
         projects.append({
             "id": p["id"], "title": p.get("title", []), "category": p.get("category"),
             "cover": f"/studio/api/file/progetti/{p['id']}/{p['cover']}" if p.get("cover") else None,
-            "pages": len(p["_pages"]), "items": len(p.get("items", [])),
+            "pages": len(p["_pages"]), "items": len(p.get("items", [])), "missingZone": missing_zone(p),
             "problems": [x for x in problems if x.startswith(f"progetti/{p['id']}:") or x.startswith(f"progetti/{p['id']} ")],
         })
-    return {"site": c.site, "projects": projects, "problems": problems, "git": publish.status(ROOT)}
+    pending = read_pending()
+    return {"site": c.site, "projects": projects, "problems": problems, "git": publish.status(ROOT),
+            "pending": {k: len(pending.get(k, [])) for k in SIDES}}
 
 
 @app.get("/studio/api/file/{path:path}")
@@ -463,6 +466,32 @@ def about_image(kind: str = Query(...), index: int = Query(0), file: UploadFile 
 
 
 # ---------- stanza ----------
+SIDES = ("desktop", "phone")
+PENDING = CONTENT / "stanza" / "in-attesa.json"
+
+
+def read_pending() -> dict:
+    """Aree trovate cambiando l'immagine della stanza ma non ancora collegate a un progetto (es. l'oggetto di un
+    progetto che verrà aggiunto dopo): {"desktop": [{points, area, date}], "phone": [...]}. Il sito non le usa."""
+    data = read_json(PENDING) if PENDING.exists() else {}
+    return {k: data.get(k, []) for k in SIDES}
+
+
+def save_pending(data: dict):
+    data = {k: data.get(k) for k in SIDES if data.get(k)}
+    if data:
+        write_if_changed(PENDING, data)
+    else:
+        PENDING.unlink(missing_ok=True)
+
+
+def missing_zone(p: dict) -> list[str]:
+    """Lati (computer, telefono) dove il progetto, o uno dei suoi elementi, non ha ancora una zona nella stanza.
+    In una collezione si clicca sui singoli elementi, quindi conta solo la loro zona."""
+    targets = p.get("items") or [p]
+    return [k for k in SIDES if any(not (t.get("zone") or {}).get(k) for t in targets)]
+
+
 @app.get("/studio/api/room")
 def room_info():
     c = C.load(CONTENT)
@@ -476,13 +505,16 @@ def room_info():
         zones.append({"project": p["id"], "item": None, "name": " ".join(p.get("title", [])), "zone": p.get("zone")})
         for it in p.get("items", []):
             zones.append({"project": p["id"], "item": it["id"], "name": it.get("title", it["id"]), "zone": it.get("zone")})
-    return {"room": out, "zones": zones}
+    return {"room": out, "zones": zones, "pending": read_pending()}
 
 
 @app.put("/studio/api/room/zones")
 def put_zones(data: dict = Body(...)):
-    """data: {zones: [{project, item, zone}]}: aggiorna le zone dei progetti/elementi indicati."""
+    """data: {zones: [{project, item, zone}], pending?: {desktop, phone}}: aggiorna le zone dei progetti/elementi
+    indicati e, se presenti, le aree in attesa."""
     with lock:
+        if "pending" in data:
+            save_pending({**read_pending(), **data["pending"]})
         by_project: dict[str, dict] = {}
         for z in data["zones"]:
             p = by_project.setdefault(z["project"], project_json(z["project"]))
@@ -543,6 +575,12 @@ def apply_room(which: str, data: dict = Body(...)):
             old.unlink()
         Image.open(f).convert("RGB").save(dest, "JPEG", quality=95)
         m = data.get("transform")
+        pending = read_pending()
+        if m:
+            pending[which] = [{**a, "points": roomdiff.transform_points(a["points"], m)} for a in pending[which]]
+        today = time.strftime("%Y-%m-%d")
+        pending[which] += [{"points": a["points"], "area": a.get("area"), "date": today} for a in data.get("pending", [])]
+        save_pending(pending)
         if m:
             for p in c.projects:
                 pj = project_json(p["id"])

@@ -229,7 +229,8 @@ async function viewProjects() {
         h("div", { class: "card-num" }, String(i + 1).padStart(2, "0"), " · ", p.category === "graphic" ? "Graphic" : "Product"),
         h("div", { class: "card-title" }, projectName(p)),
         h("span", { class: "badge" }, p.items ? `${p.items} elementi` : `${p.pages} tavole`),
-        p.problems.length ? h("span", { class: "badge bad" }, `${p.problems.length} da sistemare`) : null))));
+        p.problems.length ? h("span", { class: "badge bad" }, `${p.problems.length} da sistemare`) : null,
+        p.missingZone.length ? h("span", { class: "badge warn" }, `senza zona: ${p.missingZone.map((k) => SIDE_NAME[k]).join(", ")}`) : null))));
   sortable(cards, ".card", async (els) => {
     await run(() => api("PUT", "/order", { projects: els.map((el) => el.dataset.id) }));
     toast("Ordine salvato");
@@ -239,8 +240,18 @@ async function viewProjects() {
     h("div", { class: "head" }, h("h1", {}, "Progetti"),
       h("button", { class: "btn btn-primary", type: "button", onclick: newProjectDialog }, "+ Nuovo progetto")),
     problemsBox(st.problems.filter((p) => !p.startsWith("progetti/"))),
+    pendingNotice(),
     h("p", { class: "hint" }, "Trascina le copertine per cambiare l'ordine: il numero (01, 02…) segue la posizione. Nell'overview del sito i progetti sono divisi tra Product e Graphic."),
     cards);
+}
+const SIDE_NAME = { desktop: "computer", phone: "telefono" };
+// aree della stanza trovate cambiando l'immagine ma non ancora collegate a un progetto
+function pendingNotice(pid) {
+  const n = S.state.pending || {};
+  const parts = Object.keys(SIDE_NAME).filter((k) => n[k]).map((k) => `${n[k]} sul ${SIDE_NAME[k]}`);
+  if (!parts.length) return null;
+  return h("div", { class: "notice" }, `Nella stanza ci sono aree in attesa di un progetto (${parts.join(", ")}). `,
+    h("a", { href: pid ? `#/stanza/${pid}` : "#/stanza" }, "Collegale nella Stanza →"));
 }
 const viewProjectsRefresh = () => { main.innerHTML = ""; viewProjects(); };
 
@@ -462,6 +473,7 @@ async function viewProject(pid) {
       h("p", { class: "hint" }, "Per i progetti fatti di più pezzi (poster, magliette): ogni elemento ha la sua pagina, le sue tavole e il suo oggetto nella stanza. Un progetto normale non ne ha."),
       itemsBox),
     h("div", { class: "panel" }, h("h2", {}, "Nella stanza"),
+      info?.missingZone.length ? pendingNotice(pid) : null,
       h("p", {}, "Zona del progetto: ", h("strong", {}, zoneText(p.zone)),
         ...p.items.map((it) => h("span", {}, h("br"), `${it.title}: `, h("strong", {}, zoneText(it.zone))))),
       h("a", { class: "btn", href: `#/stanza/${pid}` }, "Modifica le zone nella stanza")));
@@ -736,11 +748,44 @@ async function viewRoom(focus) {
   let sel = zones.find((z) => z.project === focus && !z.item) || null;
   let drawing = null; // punti in corso di disegno
   let proposal = null; // risultato dell'analisi di una nuova immagine
+  const pending = { desktop: [], phone: [], ...clone(data.pending || {}) }; // aree in attesa di un progetto
+  const pend = () => pending[which];
   const dirtyZones = new Set();
-  const markDirty = (z) => {
-    dirtyZones.add(z);
-    setDirty(true, () => api("PUT", "/room/zones", { zones: [...dirtyZones].map((x) => ({ project: x.project, item: x.item, zone: x.zone })) }).then(() => dirtyZones.clear()));
+  const saveZones = () => api("PUT", "/room/zones", {
+    zones: [...dirtyZones].map((x) => ({ project: x.project, item: x.item, zone: x.zone })),
+    pending: Object.fromEntries(Object.entries(pending).map(([k, list]) => [k, list.map(({ points, area, date }) => ({ points, area, date }))])),
+  }).then(() => dirtyZones.clear());
+  const markDirty = (z) => { if (z) dirtyZones.add(z); setDirty(true, saveZones); };
+
+  // cosa si può collegare a un'area: un progetto senza elementi o un elemento di una collezione
+  // (in una collezione si clicca sui singoli elementi, non sul progetto)
+  const hasItems = (z) => !z.item && zones.some((x) => x.project === z.project && x.item);
+  const needsZone = (z) => !hasItems(z) && !pts(z);
+  const fullName = (z) => (z.item ? `${zones.find((x) => x.project === z.project && !x.item)?.name} › ${z.name}` : z.name);
+  // un solo oggetto senza zona e una sola area libera: l'abbinamento è ovvio e viene proposto (resta da confermare)
+  const autoPick = (areas) => {
+    const free = zones.filter(needsZone);
+    if (areas.length === 1 && !areas[0].assign && free.length === 1) { areas[0].assign = free[0]; areas[0].auto = true; }
   };
+  const targetSelect = (area, extra) => {
+    const without = zones.map((z, j) => [z, j]).filter(([z]) => needsZone(z));
+    const withZone = zones.map((z, j) => [z, j]).filter(([z]) => !needsZone(z) && (!hasItems(z) || pts(z)));
+    const opt = ([z, j]) => h("option", { value: j, selected: area.assign === z }, fullName(z));
+    return h("select", {
+      class: area.auto ? "auto-picked" : "",
+      onchange: (e) => {
+        const v = e.target.value;
+        area.auto = false;
+        area.assign = /^\d+$/.test(v) ? zones[+v] : null;
+        area.keep = v === "wait";
+        renderSide();
+      },
+    }, extra,
+    without.length ? h("optgroup", { label: `Senza zona sul ${SIDE_NAME[which]}` }, without.map(opt)) : null,
+    withZone.length ? h("optgroup", { label: "Hanno già una zona (verrebbe sostituita)" }, withZone.map(opt)) : null);
+  };
+  const autoNote = (area) => (area.auto ? h("span", { class: "auto-note" }, "Scelto in automatico: è l'unico oggetto senza zona. Controlla prima di confermare.") : null);
+  const picked = new Set(); // lati per cui la proposta automatica sulle aree in attesa è già stata fatta
 
   const canvas = h("div", { class: "editor-canvas" });
   const side = h("div", { class: "editor-side" });
@@ -751,6 +796,7 @@ async function viewRoom(focus) {
   const pts = (z) => z.zone?.[which];
 
   const render = () => {
+    if (!proposal && !picked.has(which)) { autoPick(pend()); picked.add(which); }
     tabs.innerHTML = "";
     [["desktop", "Computer"], ["phone", "Telefono"]].forEach(([k, l]) => tabs.append(h("button", {
       type: "button", class: which === k ? "is-active" : "", disabled: !!proposal,
@@ -826,7 +872,9 @@ async function viewRoom(focus) {
       if (sel && proposal.proposals.includes(sel)) svg.append(vertices(sel.points, () => {}));
     } else {
       zones.forEach((z) => { if (pts(z)) svg.append(polyEl(pts(z), "zone-poly" + (sel === z ? " is-selected" : ""), () => { sel = z; drawing = null; render(); })); });
-      if (sel && pts(sel) && !drawing) svg.append(vertices(pts(sel), () => markDirty(sel)));
+      pend().forEach((a) => svg.append(polyEl(a.points, "zone-poly pending" + (sel === a ? " is-selected" : ""), () => { sel = a; drawing = null; render(); })));
+      if (sel && pend().includes(sel) && !drawing) svg.append(vertices(sel.points, () => markDirty()));
+      else if (sel && pts(sel) && !drawing) svg.append(vertices(pts(sel), () => markDirty(sel)));
     }
     if (drawing?.length) {
       svg.append(h("polygon", { class: "zone-poly is-selected", points: drawing.map((p) => p.join(",")).join(" ") }));
@@ -837,6 +885,7 @@ async function viewRoom(focus) {
   const finishDrawing = () => {
     if (!drawing || drawing.length < 3) return toast("Servono almeno 3 punti", true);
     if (proposal) { sel.points = drawing; }
+    else if (pend().includes(sel)) { sel.points = drawing; markDirty(); }
     else {
       sel.zone = sel.zone || {};
       if (!sel.item && !sel.zone.label) sel.zone.label = sel.name;
@@ -857,10 +906,12 @@ async function viewRoom(focus) {
     if (proposal) return renderProposalSide();
     side.append(h("p", { class: "hint", style: { margin: 0 } },
       "Scegli un progetto, poi trascina i punti bianchi. Trascina i punti piccoli (a metà dei lati) per aggiungerne uno; Alt+clic su un punto per toglierlo. «Ridisegna»: clicca i punti uno dopo l'altro, Invio per chiudere."));
+    if (pend().length) side.append(pendingBox());
     const listEl = h("div", { class: "zone-list" });
     zones.forEach((z) => {
+      const badge = pts(z) ? h("span", { class: "badge ok" }, "✓") : needsZone(z) ? h("span", { class: "badge warn" }, "senza zona") : null;
       listEl.append(h("div", { class: "zone-item" + (z.item ? " child" : "") + (sel === z ? " is-selected" : ""), onclick: () => { sel = z; drawing = null; render(); } },
-        h("span", {}, z.name), h("span", { class: "badge" + (pts(z) ? " ok" : "") }, pts(z) ? "✓" : "—")));
+        h("span", {}, z.name), badge));
     });
     side.append(listEl);
     if (sel) {
@@ -872,6 +923,43 @@ async function viewRoom(focus) {
           h("button", { class: "btn btn-small", type: "button", onclick: () => { drawing = []; drawShapes(); toast("Clicca i punti del contorno, Invio per chiudere"); } }, "Ridisegna"),
           pts(sel) ? h("button", { class: "btn btn-small btn-danger", type: "button", onclick: () => { delete sel.zone[which]; markDirty(sel); render(); } }, "Togli zona") : null)));
     }
+  };
+
+  const pendingBox = () => {
+    const box = h("div", { class: "pending-box" },
+      h("h3", {}, `In attesa di un progetto (${pend().length})`),
+      h("p", { class: "hint" }, "Aree trovate cambiando l'immagine e non ancora collegate, es. l'oggetto di un progetto aggiunto dopo. Scegli il progetto e premi «Collega»; prima puoi correggere i punti."));
+    pend().forEach((a, i) => box.append(h("div", {
+      class: "zone-item" + (sel === a ? " is-selected" : ""), style: { flexDirection: "column", alignItems: "stretch" },
+      onclick: (e) => { if (e.target.closest("select, button")) return; sel = a; drawing = null; render(); },
+    },
+    h("strong", {}, `Area ${i + 1}`, h("span", { class: "muted" }, a.date ? ` · dal ${a.date.split("-").reverse().join("/")}` : "")),
+    targetSelect(a, h("option", { value: "", selected: !a.assign }, "Scegli il progetto…")),
+    autoNote(a),
+    h("div", { class: "row" },
+      h("button", { class: "btn btn-small btn-primary", type: "button", onclick: () => link(a) }, "Collega"),
+      h("button", { class: "btn btn-small btn-danger", type: "button", onclick: () => discard(a) }, "Scarta")))));
+    return box;
+  };
+  const link = (a) => {
+    const z = a.assign;
+    if (!z) return toast("Scegli prima il progetto", true);
+    if (pts(z) && !confirm(`«${fullName(z)}» ha già una zona sul ${SIDE_NAME[which]}: sostituirla con questa?`)) return;
+    z.zone = z.zone || {};
+    if (!z.item && !z.zone.label) z.zone.label = z.name;
+    z.zone[which] = a.points;
+    pending[which] = pend().filter((x) => x !== a);
+    autoPick(pend()); // se ora resta un'area sola e un oggetto solo, si propone anche quello
+    sel = z;
+    markDirty(z);
+    toast(`Zona collegata a «${fullName(z)}»: ricordati di salvare`);
+    render();
+  };
+  const discard = (a) => {
+    pending[which] = pend().filter((x) => x !== a);
+    sel = null;
+    markDirty();
+    render();
   };
 
   // ---- nuova immagine della stanza ----
@@ -886,7 +974,8 @@ async function viewRoom(focus) {
     proposal = r;
     // zone esistenti con un poligono per questa immagine, nello stesso ordine usato dal server
     const existing = zones.filter((z) => pts(z));
-    proposal.proposals.forEach((pr) => { pr.assign = pr.overlaps.length ? existing[pr.overlaps[0]] : null; });
+    proposal.proposals.forEach((pr) => { pr.assign = pr.overlaps.length ? existing[pr.overlaps[0]] : null; pr.keep = !pr.assign; });
+    autoPick(proposal.proposals.filter((pr) => !pr.assign));
     sel = proposal.proposals[0] || null;
     render();
   };
@@ -895,13 +984,14 @@ async function viewRoom(focus) {
     side.append(
       h("h3", {}, "Nuova immagine: cosa è cambiato"),
       proposal.warning ? h("div", { class: "problems", style: { borderColor: "#e0a100", background: "#fff8e6" } }, proposal.warning) : null,
-      h("p", { class: "hint", style: { margin: 0 } }, `Differenze trovate sul ${proposal.changed}% dell'immagine. In blu le aree cambiate: per ognuna scegli a quale progetto appartiene (le altre vengono ignorate). Puoi correggere i punti; «Ridisegna» per tracciarla a mano.`));
+      h("p", { class: "hint", style: { margin: 0 } }, `Differenze trovate sul ${proposal.changed}% dell'immagine. In blu le aree cambiate: per ognuna scegli a quale progetto appartiene. Se il progetto non c'è ancora lasciala «in attesa»: la ritrovi qui quando lo aggiungi. Puoi correggere i punti; «Ridisegna» per tracciarla a mano.`));
     proposal.proposals.forEach((pr, i) => {
-      const select = h("select", { onchange: (e) => { pr.assign = zones[+e.target.value] || null; } },
-        h("option", { value: "" }, "Ignora"),
-        zones.map((z, j) => h("option", { value: j, selected: pr.assign === z }, (z.item ? "   › " : "") + z.name + (pts(z) ? " (sostituisce la zona attuale)" : ""))));
-      side.append(h("div", { class: "zone-item" + (sel === pr ? " is-selected" : ""), style: { flexDirection: "column", alignItems: "stretch" }, onclick: () => { sel = pr; drawShapes(); } },
-        h("strong", {}, `Area ${i + 1}`, h("span", { class: "muted" }, ` · ${pr.area}% dell'immagine`)), select));
+      const select = targetSelect(pr, [
+        h("option", { value: "wait", selected: !pr.assign && pr.keep }, "In attesa (il progetto lo aggiungo dopo)"),
+        h("option", { value: "", selected: !pr.assign && !pr.keep }, "Ignora (non è un oggetto)")]);
+      side.append(h("div", { class: "zone-item" + (sel === pr ? " is-selected" : ""), style: { flexDirection: "column", alignItems: "stretch" },
+        onclick: (e) => { if (e.target.closest("select")) return; sel = pr; renderSide(); drawShapes(); } },
+      h("strong", {}, `Area ${i + 1}`, h("span", { class: "muted" }, ` · ${pr.area}% dell'immagine`)), select, autoNote(pr)));
     });
     if (!proposal.proposals.length) side.append(h("div", { class: "empty" }, "Nessuna differenza evidente: puoi applicare l'immagine e sistemare le zone a mano."));
     side.append(h("div", { class: "row" },
@@ -921,7 +1011,8 @@ async function viewRoom(focus) {
       zone[which] = pr.points;
       return { project: pr.assign.project, item: pr.assign.item, zone };
     });
-    const r = await run(() => api("POST", `/room/${which}/apply`, { upload: proposal.upload, transform: proposal.transform, zones: out }), "Salvo la nuova stanza…");
+    const waiting = proposal.proposals.filter((pr) => !pr.assign && pr.keep).map((pr) => ({ points: pr.points, area: pr.area }));
+    const r = await run(() => api("POST", `/room/${which}/apply`, { upload: proposal.upload, transform: proposal.transform, zones: out, pending: waiting }), "Salvo la nuova stanza…");
     if (r) { toast("Stanza aggiornata"); setDirty(false); main.innerHTML = ""; viewRoom(); }
   };
 

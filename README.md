@@ -20,7 +20,8 @@ Si apre il browser su http://127.0.0.1:8765/studio/. Dallo studio si può:
   per ognuna si controlla la versione per telefono e si aggiungono link cliccabili (es. sopra i QR code);
 - **Stanza**: disegnare le zone cliccabili degli oggetti; caricando una nuova immagine della stanza, lo studio la
   confronta con quella attuale e propone il contorno degli oggetti nuovi o cambiati (e sposta le zone esistenti se
-  l'inquadratura è cambiata);
+  l'inquadratura è cambiata). Se un oggetto è l'unico senza zona viene collegato in automatico (da confermare); se il
+  progetto non c'è ancora l'area resta «in attesa» e la si collega quando lo si aggiunge;
 - **About** e **Impostazioni** (testi per Google e anteprime social);
 - **Anteprima**: genera il sito e lo apre esattamente come sarà online;
 - **Pubblica**: genera il sito, fa il commit di `content/` e `site/` con il messaggio fisso «Nuovo upload» e il push.
@@ -34,6 +35,7 @@ Da terminale, lo stesso: `uv run python -m studio`.
 content/sito.json                         nome, dominio, testi SEO, ordine dei progetti, About
 content/about/                            foto e icone delle soft skill
 content/stanza/desktop.jpg, telefono.jpg  le due immagini della stanza
+content/stanza/in-attesa.json             aree della stanza non ancora collegate a un progetto (solo per lo studio)
 content/progetti/<id>/progetto.json       un progetto (l'id è anche l'indirizzo: /progetti/<id>/)
 content/progetti/<id>/tavole/<nn>/        una tavola: tavola.pdf (o un'immagine) + tavola.json
 ```

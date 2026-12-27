@@ -186,3 +186,13 @@ label.row { cursor: pointer; }
 .toast.bad { background: var(--bad); }
 .busy { position: fixed; inset: 0; background: rgba(244, 242, 239, .6); display: grid; place-items: center; z-index: 90; font-size: 18px; }
 .empty { padding: 30px; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: var(--radius); }
+
+/* aree in attesa di un progetto e scelte automatiche da confermare */
+.zone-poly.pending { fill: rgba(224, 161, 0, .22); stroke: #ffd36b; stroke-dasharray: 6 4; }
+.zone-poly.pending.is-selected { fill: rgba(224, 161, 0, .42); stroke: #fff; }
+.badge.warn { background: #fff1cc; color: #8a5a00; }
+select.auto-picked { border-color: #e0a100; background: #fff8e6; }
+.auto-note { font-size: 12.5px; color: #8a5a00; }
+.notice { border: 1px solid #e0a100; background: #fff8e6; color: #5d4200; border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: 14px; }
+.pending-box { border: 1px solid #f0d58c; background: #fffbef; border-radius: 10px; padding: 10px; margin-bottom: 12px; }
+.pending-box h3 { margin: 0 0 4px; }
