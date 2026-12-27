@@ -46,8 +46,14 @@ def site_json() -> dict:
     return read_json(CONTENT / "sito.json")
 
 
+def write_if_changed(f: Path, data):
+    """Scrive solo se il contenuto è davvero diverso: un salvataggio senza modifiche non tocca il file."""
+    if not f.exists() or read_json(f) != data:
+        write_json(f, data)
+
+
 def save_site(data: dict):
-    write_json(CONTENT / "sito.json", data)
+    write_if_changed(CONTENT / "sito.json", data)
 
 
 def pdir(pid: str) -> Path:
@@ -63,9 +69,28 @@ def project_json(pid: str) -> dict:
     return read_json(pdir(pid) / "progetto.json")
 
 
+OPTIONAL = {"theme", "accent", "hero", "nda", "zone", "items", "kicker", "heading"}  # se vuoti non si scrivono
+
+
+def tidy(data: dict) -> dict:
+    """Toglie i campi interni (_…, id) e quelli facoltativi vuoti: selezionare e deselezionare una voce
+    non deve lasciare `"items": []` o `"nda": false` nel file, cioè una modifica che git vede ma il sito no."""
+    out = {}
+    for k, v in data.items():
+        if k.startswith("_") or k == "id" and "category" in data:
+            continue
+        if k in OPTIONAL and v in (None, False, "", [], {}):
+            continue
+        if k == "items" and isinstance(v, list):
+            v = [tidy(it) for it in v]
+        out[k] = v
+    return out
+
+
 def save_project(pid: str, data: dict):
-    clean = {k: v for k, v in data.items() if not k.startswith("_") and k != "id"}
-    write_json(pdir(pid) / "progetto.json", clean)
+    f = pdir(pid) / "progetto.json"
+    clean = tidy(data)
+    write_if_changed(f, clean)
 
 
 def tdir(pid: str, tid: str) -> Path:
@@ -287,7 +312,7 @@ def put_tavola(pid: str, tid: str, data: dict = Body(...)):
         for i, b in enumerate(x for x in t["phone"] if "html" in x):
             if i in keep:
                 b["html"] = keep[i]
-        write_json(f, t)
+        write_if_changed(f, t)
     return get_tavola(pid, tid)
 
 
