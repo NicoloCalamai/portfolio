@@ -25,10 +25,10 @@ CONTENT = ROOT / "content"
 
 
 def zones():
-    site = json.loads((CONTENT / "sito.json").read_text())
+    site = json.loads((CONTENT / "sito.json").read_text(encoding="utf-8"))
     out = []
     for pid in site["projects"]:
-        p = json.loads((CONTENT / "progetti" / pid / "progetto.json").read_text())
+        p = json.loads((CONTENT / "progetti" / pid / "progetto.json").read_text(encoding="utf-8"))
         if p.get("zone"):
             out.append((pid, p["zone"].get("desktop"), p["zone"].get("phone")))
         for it in p.get("items", []):
@@ -87,7 +87,7 @@ def synthetic():
     best = max((iou(p["points"], box, (H, W)) for p in r["proposals"]), default=0)
     print(f"poster nuovo: {len(r['proposals'])} proposte, IoU {best:.2f}, {time.time() - t:.1f} s")
 
-    z = json.loads((CONTENT / "progetti" / "sgabello" / "progetto.json").read_text())["zone"]["desktop"]
+    z = json.loads((CONTENT / "progetti" / "sgabello" / "progetto.json").read_text(encoding="utf-8"))["zone"]["desktop"]
     k, dx, dy = 1.04, -60, -30
     moved = real.resize((round(W * k), round(H * k)), Image.LANCZOS).crop((-dx, -dy, -dx + W, -dy + H))
     r = analyze(real, rerender(moved), [z])

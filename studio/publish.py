@@ -14,7 +14,8 @@ LIVE_BRANCH = "main"
 
 
 def git(root: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+    # i messaggi di git sono in UTF-8 anche su Windows (dove Python leggerebbe con la codifica di sistema)
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
 def status(root: Path) -> dict:

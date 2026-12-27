@@ -61,10 +61,10 @@ class Assets:
         data_f, meta_f = self.cache / f"{key}.bin", self.cache / f"{key}.json"
         if data_f.exists() and meta_f.exists():
             self.stats["cache"] += 1
-            return data_f.read_bytes(), json.loads(meta_f.read_text())
+            return data_f.read_bytes(), json.loads(meta_f.read_text(encoding="utf-8"))
         data, meta = make()
         data_f.write_bytes(data)
-        meta_f.write_text(json.dumps(meta))
+        meta_f.write_text(json.dumps(meta), encoding="utf-8", newline="\n")
         self.stats["nuovi"] += 1
         return data, meta
 

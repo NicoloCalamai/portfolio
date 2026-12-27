@@ -8,7 +8,7 @@ def read_json(path: Path):
 
 
 def write_json(path: Path, data) -> None:
-    path.write_text(dumps(data) + "\n", encoding="utf-8")
+    path.write_text(dumps(data) + "\n", encoding="utf-8", newline="\n")  # anche su Windows: niente \r\n
 
 
 def dumps(data, indent: str = "") -> str:

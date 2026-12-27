@@ -1,0 +1,13 @@
+# Fine riga: \n per tutti i file di testo, anche su Windows (il generatore del sito scrive \n: così git non vede
+# modifiche finte). I .bat vogliono \r\n. PDF, immagini e font sono binari: git non deve mai toccarli.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.gif binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

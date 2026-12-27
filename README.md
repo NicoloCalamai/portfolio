@@ -12,8 +12,10 @@ site/      il sito generato, pubblicato da Cloudflare Pages (non va modificato a
 
 ## Usare lo studio
 
-Doppio clic su **`Avvia Studio.command`** (la prima volta installa `uv`, che pensa a Python e alle librerie).
-Si apre il browser su http://127.0.0.1:8765/studio/. Dallo studio si può:
+Doppio clic su **`Avvia Studio.bat`** (Windows) o **`Avvia Studio.command`** (Mac). Serve [Git](https://git-scm.com/download/win)
+installato; la prima volta il lanciatore installa `uv` (che scarica Python e le librerie, qualche minuto) e chiede
+nome ed email per i commit. A ogni avvio scarica le modifiche da GitHub. Si apre il browser su
+http://127.0.0.1:8765/studio/; per chiudere lo studio si chiude la finestra nera. Dallo studio si può:
 
 - **Progetti**: crearli, riordinarli (trascinando), modificare testi, immagine principale e copertina;
 - **Tavole**: importarle da un PDF (una pagina 1920 × 1080 per tavola) o crearle da un modello caricando le immagini;

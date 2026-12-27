@@ -175,6 +175,28 @@ def old_lastmods(site: Path) -> dict[str, tuple[str, str]]:
     return out
 
 
+def swap(site_dir: Path, tmp: Path, old_dir: Path) -> None:
+    """Mette il sito nuovo al posto del vecchio. Su Windows una cartella non si rinomina finché un programma tiene
+    aperto un suo file (l'anteprima, Esplora risorse, l'antivirus): si riprova per qualche secondo e, se resta
+    bloccata, si sostituisce il contenuto file per file."""
+    for attempt in range(10):
+        try:
+            if site_dir.exists():
+                site_dir.rename(old_dir)
+            tmp.rename(site_dir)
+            shutil.rmtree(old_dir, ignore_errors=True)
+            return
+        except PermissionError:
+            if old_dir.exists() and not site_dir.exists():
+                old_dir.rename(site_dir)  # rimette a posto il vecchio prima di riprovare
+            time.sleep(0.5)
+    for f in site_dir.rglob("*"):
+        if f.is_file() and not (tmp / f.relative_to(site_dir)).exists():
+            f.unlink(missing_ok=True)
+    shutil.copytree(tmp, site_dir, dirs_exist_ok=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
 def build(root: Path = ROOT, out: Path | None = None, log=print) -> dict:
     """Rigenera il sito. Solleva BuildError con l'elenco dei problemi se i contenuti non sono validi."""
     t0 = time.time()
@@ -230,10 +252,7 @@ def build(root: Path = ROOT, out: Path | None = None, log=print) -> dict:
     # sostituisce il sito vecchio con quello nuovo solo alla fine, quando è tutto pronto
     old_dir = site_dir.with_name(site_dir.name + ".old")
     shutil.rmtree(old_dir, ignore_errors=True)
-    if site_dir.exists():
-        site_dir.rename(old_dir)
-    tmp.rename(site_dir)
-    shutil.rmtree(old_dir, ignore_errors=True)
+    swap(site_dir, tmp, old_dir)
     A.prune()
 
     size = sum(f.stat().st_size for f in site_dir.rglob("*") if f.is_file())
