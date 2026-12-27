@@ -48,13 +48,17 @@ def analyze(old: Image.Image, new: Image.Image, zones: list[list] | None = None)
     H_full = S_new_inv @ H_small @ S_old
 
     proposals = []
-    n, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
+    n, labels = group(mask, reach=max(6, round(b_small.shape[1] * 0.012)))
     min_area = b_small.shape[0] * b_small.shape[1] * 0.0008
     for i in range(1, n):
-        x, y, w, h, area = stats[i]
+        area = int((labels == i).sum())
         if area < min_area:
             continue
-        strength = float(score[labels == i].mean())
+        x, y, w, h = cv2.boundingRect((labels == i).astype(np.uint8))
+        if min(w, h) < 0.008 * max(b_small.shape[:2]):
+            continue  # striscia sottile (di solito sul bordo, dopo l'allineamento): non è un oggetto
+        # forza = differenza nelle parti più cambiate (la media si abbassa per le parti simili incluse dalla soglia bassa)
+        strength = float(np.percentile(score[labels == i], 90))
         if strength < 24 and area < min_area * 10:
             continue  # differenza debole e piccola: rumore (compressione, ricampionamento)
         region = (labels == i).astype(np.uint8) * 255
@@ -115,17 +119,37 @@ def is_identity(H: np.ndarray, shape, tol=1.5) -> bool:
 def difference_mask(a: np.ndarray, b: np.ndarray, valid: np.ndarray):
     la = cv2.cvtColor(cv2.GaussianBlur(a, (5, 5), 0), cv2.COLOR_BGR2LAB).astype(np.float32)
     lb = cv2.cvtColor(cv2.GaussianBlur(b, (5, 5), 0), cv2.COLOR_BGR2LAB).astype(np.float32)
+    # luce o colore cambiati un po' su tutta l'immagine (nuovo render, altra esportazione): si compensano, così
+    # resta solo la differenza locale. La mediana non risente degli oggetti cambiati, che sono una piccola parte.
+    if (valid > 0).any():
+        for c in range(3):
+            la[..., c] += float(np.median(lb[..., c][valid > 0] - la[..., c][valid > 0]))
     # la luminosità conta meno del colore: un'ombra cambia soprattutto L, un oggetto anche a e b
     d = np.sqrt(0.5 * (la[..., 0] - lb[..., 0]) ** 2 + (la[..., 1] - lb[..., 1]) ** 2 + (la[..., 2] - lb[..., 2]) ** 2)
     d[valid == 0] = 0
-    # soglia: almeno 18, oppure più alta se tutta l'immagine è cambiata un po' (luce diversa, compressione)
+    # soglia doppia: le aree molto diverse (almeno 18, o di più se tutta l'immagine è cambiata un po' per luce o
+    # compressione) fanno da seme; poi ci si allarga alle aree attaccate che sono diverse anche solo un po'
+    # (le parti dell'oggetto nuovo con colori simili a ciò che c'era prima)
     base = float(np.percentile(d[valid > 0], 90)) if (valid > 0).any() else 0
-    thr = max(18.0, base * 1.8)
-    mask = (d > thr).astype(np.uint8) * 255
-    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    high = max(18.0, base * 1.8)
+    low = max(7.0, base * 1.2)
+    seeds = (d > high).astype(np.uint8) * 255
+    seeds = cv2.morphologyEx(seeds, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    weak = cv2.morphologyEx((d > low).astype(np.uint8) * 255, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, labels = cv2.connectedComponents(weak | seeds)
+    keep = np.unique(labels[seeds > 0])
+    mask = np.isin(labels, keep[keep > 0]).astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
     mask = fill_holes(mask)
     return mask, d
+
+
+def group(mask: np.ndarray, reach: int):
+    """Pezzi vicini (piano, molla e base di uno sgabello) diventano un'area sola: etichette dei gruppi."""
+    joined = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * reach + 1, 2 * reach + 1)))
+    n, labels = cv2.connectedComponents(joined)
+    labels[mask == 0] = 0
+    return n, labels
 
 
 def fill_holes(mask: np.ndarray) -> np.ndarray:
@@ -153,22 +177,40 @@ def refine(img: np.ndarray, region: np.ndarray):
         return None
     fg = np.where((gc == cv2.GC_FGD) | (gc == cv2.GC_PR_FGD), 255, 0).astype(np.uint8)
     fg = cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    # tiene la parte più grande, e solo se non ha buttato via quasi tutto
-    n, labels, stats, _ = cv2.connectedComponentsWithStats(fg)
-    if n <= 1:
-        return None
-    best = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-    if stats[best, cv2.CC_STAT_AREA] < 0.3 * (reg > 0).sum():
+    # tiene i pezzi che stanno sull'area cambiata (un oggetto può risultare in più parti), e solo se non ha
+    # buttato via quasi tutto
+    n, labels = cv2.connectedComponents(fg)
+    keep = np.zeros_like(fg)
+    for i in range(1, n):
+        piece = labels == i
+        if (reg[piece] > 0).mean() > 0.5:
+            keep[piece] = 255
+    if (keep > 0).sum() < 0.3 * (reg > 0).sum():
         return None
     out = np.zeros_like(region)
-    out[y0:y1, x0:x1] = np.where(labels == best, 255, 0).astype(np.uint8)
-    return fill_holes(out)
+    out[y0:y1, x0:x1] = keep
+    return out
 
 
 def polygon(mask: np.ndarray, max_points=24):
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     if not contours:
         return None
+    # una zona da cliccare copre anche i vuoti dell'oggetto (l'interno di una molla) e le parti simili allo sfondo
+    # rimaste fuori: se il contorno pieno (convesso) aggiunge poco, si usa quello
+    hull = cv2.convexHull(np.vstack(contours))
+    if cv2.contourArea(hull) <= 1.3 * sum(cv2.contourArea(c) for c in contours):
+        mask = np.zeros_like(mask)
+        cv2.fillPoly(mask, [hull], 255)
+        contours = [hull]
+    if len(contours) > 1:
+        # più pezzi: si uniscono chiudendo gli spazi tra loro (una zona cliccabile è un poligono solo)
+        x, y, w, h = cv2.boundingRect(np.vstack(contours))
+        r = max(3, round(0.08 * max(w, h)))
+        mask = fill_holes(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))))
+        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        if len(contours) > 1:
+            contours = [cv2.convexHull(np.vstack(contours))]
     c = max(contours, key=cv2.contourArea)
     peri = cv2.arcLength(c, True)
     eps = 0.004 * peri
